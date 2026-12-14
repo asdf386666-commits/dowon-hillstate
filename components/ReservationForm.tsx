@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { CONTACT, INTEREST_OPTIONS, TIME_SLOTS } from "@/lib/site";
+import { CONTACT, TIME_SLOTS } from "@/lib/site";
 import { IconCalendar, IconCheck, IconPhone } from "./icons";
 
 // 기본값은 FormSubmit(무료·계정 불필요). 배포 시 다른 폼 서비스(Web3Forms, Formspree 등)로
@@ -10,16 +10,21 @@ import { IconCalendar, IconCheck, IconPhone } from "./icons";
 const FORM_ENDPOINT =
   process.env.NEXT_PUBLIC_FORM_ENDPOINT || `https://formsubmit.co/ajax/${CONTACT.email}`;
 
+// AJAX(fetch JSON)는 브라우저·Cloudflare·CORS 상황에 따라 막힐 수 있다. 그럴 때는 같은 접수처로
+// 숨은 iframe 을 대상으로 일반 form POST 를 보낸다(브라우저가 직접 전송하므로 CORS 영향 없음).
+const FORM_POST_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORM_POST_ENDPOINT || `https://formsubmit.co/${CONTACT.email}`;
+const FORM_FRAME_NAME = "rv-post-frame";
+
 type Fields = {
   name: string;
   phone: string;
   date: string;
   time: string;
-  type: string;
   message: string;
 };
 
-const EMPTY: Fields = { name: "", phone: "", date: "", time: "", type: "", message: "" };
+const EMPTY: Fields = { name: "", phone: "", date: "", time: "", message: "" };
 
 /** 모달이 transform/will-change 가 걸린 부모 안에서도 화면 기준으로 뜨도록 body 로 보낸다. */
 function Portal({ children }: { children: React.ReactNode }) {
@@ -52,6 +57,7 @@ export default function ReservationForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof Fields | "consent", string>>>({});
   const [busy, setBusy] = useState(false);
   const [modal, setModal] = useState<"none" | "done" | "manual">("none");
+  const [manualTitle, setManualTitle] = useState("예약 내용을 전달하지 못했습니다");
   const [manualReason, setManualReason] = useState("");
   const [minDate, setMinDate] = useState("");
   const [submitted, setSubmitted] = useState<Fields | null>(null);
@@ -103,7 +109,6 @@ export default function ReservationForm() {
     if (digits.length < 10) next.phone = "연락 가능한 번호를 정확히 입력해 주세요.";
     if (!fields.date) next.date = "방문 희망일을 선택해 주세요.";
     if (!fields.time) next.time = "희망 시간대를 선택해 주세요.";
-    if (!fields.type) next.type = "관심 타입을 선택해 주세요.";
     if (!consent) next.consent = "개인정보 수집·이용 동의는 필수입니다.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -117,7 +122,6 @@ export default function ReservationForm() {
     연락처: f.phone,
     희망방문일: f.date,
     희망시간대: f.time,
-    관심타입: f.type,
     문의사항: f.message || "-",
     개인정보동의: "동의함",
     접수경로: "홈페이지 방문예약 폼",
@@ -129,7 +133,6 @@ export default function ReservationForm() {
       `연락처: ${f.phone}`,
       `희망 방문일: ${f.date}`,
       `희망 시간대: ${f.time}`,
-      `관심 타입: ${f.type}`,
       `문의사항: ${f.message || "-"}`,
       "",
       "힐스테이트 도원 센트럴 홈페이지 방문예약 신청",
@@ -146,7 +149,6 @@ export default function ReservationForm() {
       `연락처: ${f.phone}`,
       `희망 방문일: ${f.date}`,
       `희망 시간대: ${f.time}`,
-      `관심 타입: ${f.type}`,
       `문의사항: ${f.message || "-"}`,
     ].join("\n");
 
@@ -170,6 +172,42 @@ export default function ReservationForm() {
     }
   };
 
+  /** AJAX 가 막혔을 때: 브라우저가 직접 POST 하도록 숨은 iframe 으로도 한 번 보낸다. */
+  const nativeSubmit = (f: Fields) => {
+    try {
+      let frame = document.getElementsByName(FORM_FRAME_NAME)[0] as HTMLIFrameElement | undefined;
+      if (!frame) {
+        frame = document.createElement("iframe");
+        frame.name = FORM_FRAME_NAME;
+        frame.title = "예약 접수 전송";
+        frame.style.display = "none";
+        document.body.appendChild(frame);
+      }
+
+      const form = document.createElement("form");
+      form.method = "POST";
+      form.action = FORM_POST_ENDPOINT;
+      form.target = FORM_FRAME_NAME;
+      form.acceptCharset = "UTF-8";
+      form.style.display = "none";
+
+      Object.entries(payloadFor(f)).forEach(([key, value]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = String(value);
+        form.appendChild(input);
+      });
+
+      document.body.appendChild(form);
+      form.submit();
+      window.setTimeout(() => form.remove(), 60000);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy) return;
@@ -182,9 +220,11 @@ export default function ReservationForm() {
     const snapshot = { ...fields };
     setBusy(true);
 
+    let ajaxOk = false;
+
     try {
       const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 12000);
+      const timer = window.setTimeout(() => controller.abort(), 10000);
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -197,29 +237,37 @@ export default function ReservationForm() {
         | { success?: string | boolean; message?: string }
         | null;
 
-      const ok =
-        res.ok && data && (data.success === true || String(data.success).toLowerCase() === "true");
-
-      if (ok) {
-        setSubmitted(snapshot);
-        setModal("done");
-        setFields(EMPTY);
-        setConsent(false);
-      } else {
-        setSubmitted(snapshot);
-        setManualReason(
-          data?.message && !ok
-            ? "예약 접수 서버가 아직 활성화되지 않아 자동 전송이 완료되지 않았습니다."
-            : "자동 접수가 완료되지 않았습니다.",
-        );
-        setModal("manual");
-      }
+      ajaxOk = Boolean(
+        res.ok && data && (data.success === true || String(data.success).toLowerCase() === "true"),
+      );
     } catch {
+      ajaxOk = false;
+    }
+
+    setBusy(false);
+
+    if (ajaxOk) {
       setSubmitted(snapshot);
-      setManualReason("네트워크 연결로 자동 접수가 완료되지 않았습니다.");
-      setModal("manual");
-    } finally {
-      setBusy(false);
+      setModal("done");
+      setFields(EMPTY);
+      setConsent(false);
+      return;
+    }
+
+    // fetch 가 막혔을 때(Cloudflare·CORS·미활성 등) 브라우저가 직접 POST 하도록 재전송한다.
+    const sent = nativeSubmit(snapshot);
+    setSubmitted(snapshot);
+    setManualTitle(sent ? "예약 내용을 접수처로 전송했습니다" : "예약 내용을 전달하지 못했습니다");
+    setManualReason(
+      sent
+        ? "자동 접수 확인은 어려웠지만, 작성하신 내용을 접수처 메일로 직접 전송했습니다. 확인이 필요하시면 아래 전화로 한 번 더 연락 주시면 가장 확실합니다."
+        : "자동 접수와 직접 전송이 모두 완료되지 않았습니다. 아래 전화 예약이나 메일 보내기를 이용해 주세요.",
+    );
+    setModal("manual");
+
+    if (sent) {
+      setFields(EMPTY);
+      setConsent(false);
     }
   };
 
@@ -311,27 +359,6 @@ export default function ReservationForm() {
             </div>
           </div>
 
-          <div className="field" data-invalid={Boolean(errors.type)}>
-            <label htmlFor="rv-type">
-              관심 타입<span className="req">*</span>
-            </label>
-            <select
-              id="rv-type"
-              name="type"
-              value={fields.type}
-              onChange={(e) => update("type", e.target.value)}
-              aria-invalid={Boolean(errors.type)}
-            >
-              <option value="">선택해 주세요</option>
-              {INTEREST_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-            {errors.type && <span className="field__err">{errors.type}</span>}
-          </div>
-
           <div className="field">
             <label htmlFor="rv-message">문의사항 (선택)</label>
             <textarea
@@ -369,7 +396,7 @@ export default function ReservationForm() {
 
             {consentOpen && (
               <div className="consent__body">
-                <p>· 수집 항목 : 성함, 연락처, 희망 방문일·시간대, 관심 타입, 문의사항</p>
+                <p>· 수집 항목 : 성함, 연락처, 희망 방문일·시간대, 문의사항</p>
                 <p>· 수집 목적 : 방문예약 접수, 상담 안내, 견본주택 방문 일정 조율</p>
                 <p>· 보유 기간 : 상담 완료 후 1년 (관계 법령에 따라 보존이 필요한 경우 해당 기간)</p>
                 <p>· 동의를 거부하실 수 있으나, 이 경우 방문예약 접수가 제한됩니다.</p>
@@ -435,10 +462,6 @@ export default function ReservationForm() {
                 <b>{submitted.time}</b>
               </div>
               <div>
-                <span>관심 타입</span>
-                <b>{submitted.type}</b>
-              </div>
-              <div>
                 <span>연락처</span>
                 <b>{submitted.phone}</b>
               </div>
@@ -483,7 +506,7 @@ export default function ReservationForm() {
               <IconPhone />
             </div>
             <h3 className="modal__title" id="manual-title">
-              예약 내용을 전달하지 못했습니다
+              {manualTitle}
             </h3>
             <p className="modal__desc">
               {manualReason} 작성하신 내용은 아래 버튼으로 메일 앱에서 바로 보내실 수 있습니다.
@@ -502,10 +525,6 @@ export default function ReservationForm() {
               <div>
                 <span>희망 시간대</span>
                 <b>{submitted.time}</b>
-              </div>
-              <div>
-                <span>관심 타입</span>
-                <b>{submitted.type}</b>
               </div>
             </div>
 

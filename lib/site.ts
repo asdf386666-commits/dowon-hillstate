@@ -330,11 +330,3 @@ export const TIME_SLOTS = [
   "18:00 ~ 20:00",
   "상담 후 조율",
 ] as const;
-
-export const INTEREST_OPTIONS = [
-  "아파트 25평형(84㎡)",
-  "아파트 30평형(99㎡)",
-  "아파트 32평형(107㎡)",
-  "오피스텔 25평형(84㎡)",
-  "타입 미정 · 추천 상담",
-] as const;

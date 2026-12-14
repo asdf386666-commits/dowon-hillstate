@@ -39,7 +39,7 @@ components/
   Header.tsx          스크롤 반응 헤더 · 데스크톱 내비 · 모바일 드로어 · 섹션 스크롤스파이
   ScrollReveal.tsx    IntersectionObserver 등장 애니메이션(reduced-motion 대응)
   TypeTabs.tsx        아파트 / 오피스텔 타입 표 탭
-  PlanViewer.tsx      평면도 12타입 선택 뷰어
+  PlanViewer.tsx      오피스텔 6타입 평면도 뷰어 (아파트 타입 제외)
   ReservationForm.tsx 방문예약 폼 · 검증 · FormSubmit 전송 · 완료/수동 폴백 모달
   icons.tsx           인라인 SVG 아이콘
 lib/site.ts           단지 정보·타입·평면·특화 데이터 (상담북 기준)
@@ -59,17 +59,18 @@ docs/                 미리보기 스크린샷 · 캡처/폼 테스트 스크�
 | `location-map.webp` | 6p 입지환경 지도(도보권) | 입지환경 |
 | `aerial-wide.webp` | 4p 광역조감도 | 조감 밴드 |
 | `site-plan.webp` | 8p 단지배치도 | 단지배치도 |
-| `plan-84a/84b/84c/99/107a/107b.webp` | 16~21p | 평면정보(아파트) |
+| `plan-84a/84b/84c/99/107a/107b.webp` | 16~21p | (미사용 · 아파트 타입 제외) |
 | `plan-ot-84a1/a2/a3/b1/b2/b3.webp` | 22~27p | 평면정보(오피스텔) |
 
 단지 정보(규모·면적·세대수·주차)와 타입별 면적은 7p 사업개요 표, 평면 특징은 16~27p 도면 표기를 그대로 옮겼습니다.
 
 ## 방문예약 폼
 
-- 입력: 성함 · 연락처 · 희망 방문일 · 희망 시간대 · 관심 타입 · 문의사항(선택) · **개인정보 수집·이용 동의(필수)**
-- 전송: `POST https://formsubmit.co/ajax/21binibini@naver.com` (JSON, `_subject`/`_template`/`_captcha` 포함)
-- 완료 시: 접수 요약 + 견본주택 위치 + 대표번호 1800-1995 안내 모달
-- 실패 시: "메일로 보내기(mailto, 내용 미리 채움) / 내용 복사 / 전화 예약" 폴백 모달
+- 입력: 성함 · 연락처 · 희망 방문일 · 희망 시간대 · 문의사항(선택) · **개인정보 수집·이용 동의(필수)**
+- 전송: 1차 `POST https://formsubmit.co/ajax/21binibini@naver.com` (JSON, `_subject`/`_template`/`_captcha` 포함)
+  → AJAX가 막히면(Cloudflare·CORS·미활성 등) 숨은 iframe을 대상으로 일반 `POST https://formsubmit.co/21binibini@naver.com` 을 자동 재전송
+- 완료 시(AJAX 확인): 접수 요약 + 견본주택 위치 + 대표번호 1800-1995 안내 모달
+- AJAX 미확인 시: "접수처로 전송했습니다 / 전달하지 못했습니다" 모달 + "메일로 보내기(mailto, 내용 미리 채움) / 내용 복사 / 전화 예약" 폴백
 
 ### FormSubmit 최초 1회 인증 (중요)
 
@@ -93,11 +94,11 @@ NEXT_PUBLIC_SITE_URL=https://도메인
 - `npm run build` 통과 (정적 export, First Load JS 119kB)
 - 데스크톱(1440×900) · 모바일(390×844) 렌더링 스크린샷: `docs/preview-desktop.png`, `docs/preview-mobile.png`
 - 가로 스크롤 없음(양쪽 뷰포트 `scrollWidth == clientWidth`)
-- 폼: 빈 제출 시 6개 필드 오류 표시, 정상 제출 시 접수 모달·전송 payload 확인 (`docs/test_form_success.py`)
+- 폼: 빈 제출 시 5개 필드 오류 표시, 정상 제출 시 접수 모달·전송 payload 확인 (`docs/test_form_success.py`)
 - 폼 실패 경로: 자동 전송 불가 시 폴백 모달 표시 (`docs/test_form.py`)
 
 ## 배포 메모
 
 - `npm run build` → `out/` 를 Vercel · Netlify · GitHub Pages · 일반 웹호스팅에 그대로 올리면 됩니다.
 - `NEXT_PUBLIC_SITE_URL` 을 실제 도메인으로 지정하면 OG 이미지 경로가 절대 URL로 생성됩니다.
-- GitHub 저장소는 아직 만들지 않았습니다. 저장소 생성 후 이 폴더에서 `git remote add origin ... && git push -u origin main`.
+- GitHub 저장소: `https://github.com/asdf386666-commits/dowon-hillstate` (main 브랜치 → Vercel 자동 배포)

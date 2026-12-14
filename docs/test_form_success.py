@@ -10,7 +10,6 @@ async def fill(page):
     await page.fill("#rv-phone", "01012345678")
     await page.fill("#rv-date", "2026-12-21")
     await page.select_option("#rv-time", "14:00 ~ 16:00")
-    await page.select_option("#rv-type", "아파트 25평형(84㎡)")
     await page.check(".consent input[type=checkbox]")
 
 async def main():

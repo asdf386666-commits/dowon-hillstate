@@ -5,52 +5,21 @@ import { useState } from "react";
 import { PLANS } from "@/lib/site";
 import { IconArrow } from "./icons";
 
+// 아파트 타입은 분양 대상 물건이 없어 평면정보에서 제외하고, 오피스텔 6개 타입만 보여준다.
+const PLANS_OT = PLANS.filter((p) => p.group === "ot");
+
 export default function PlanViewer() {
-  const [group, setGroup] = useState<"apt" | "ot">("apt");
-  const [id, setId] = useState("84a");
+  const [id, setId] = useState(PLANS_OT[0].id);
 
-  const list = PLANS.filter((p) => p.group === group);
-  const plan = PLANS.find((p) => p.id === id) ?? PLANS[0];
-
-  const selectGroup = (next: "apt" | "ot") => {
-    setGroup(next);
-    setId(next === "apt" ? "84a" : "ot84a1");
-  };
+  const plan = PLANS_OT.find((p) => p.id === id) ?? PLANS_OT[0];
 
   return (
     <div className="plans">
       <div className="plans__rail">
-        <div className="tabs" role="tablist" aria-label="평면 구분" style={{ width: "100%" }}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={group === "apt"}
-            className="tab"
-            data-on={group === "apt"}
-            onClick={() => selectGroup("apt")}
-            style={{ flex: 1 }}
-          >
-            아파트
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={group === "ot"}
-            className="tab"
-            data-on={group === "ot"}
-            onClick={() => selectGroup("ot")}
-            style={{ flex: 1 }}
-          >
-            오피스텔
-          </button>
-        </div>
-
         <div>
-          <p className="plans__group-title">
-            {group === "apt" ? "아파트 타입" : "오피스텔 타입"}
-          </p>
+          <p className="plans__group-title">오피스텔 타입</p>
           <div className="plans__list" role="group" aria-label="타입 선택">
-            {list.map((p) => (
+            {PLANS_OT.map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -87,7 +56,7 @@ export default function PlanViewer() {
 
         <div>
           <p className="eyebrow" style={{ marginBottom: 12 }}>
-            {group === "apt" ? "APARTMENT" : "OFFICETEL"} UNIT PLAN
+            OFFICETEL UNIT PLAN
           </p>
           <h3 className="plan-card__name">{plan.name}</h3>
           <p className="plan-card__pyeong">
