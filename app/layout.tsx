@@ -1,35 +1,79 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import {
+  DESCRIPTION,
+  JSON_LD,
+  KEYWORDS,
+  NAVER_VERIFICATION,
+  OG_DESCRIPTION,
+  OG_IMAGE,
+  OG_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  TITLE,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "힐스테이트 도원 센트럴 | 분양 홍보 · 방문예약",
-  description:
-    "대구광역시 중구 도원동 3-11번지 일원, 1,150세대 프리미엄 랜드마크 힐스테이트 도원 센트럴. 25평형 2억대 · 즉시 입주 가능 · 초품아 · 초역세권. 방문예약 1800-1995.",
-  keywords: [
-    "힐스테이트 도원 센트럴",
-    "도원 힐스테이트 센트럴",
-    "대구 중구 아파트",
-    "도원동 분양",
-    "대구 오피스텔 분양",
-    "달성공원역 아파트",
-  ],
-  openGraph: {
-    title: "힐스테이트 도원 센트럴 | 분양 홍보 · 방문예약",
-    description:
-      "대구 원도심 1,150세대 프리미엄 랜드마크. 25평형 2억대, 즉시 입주 가능. 방문예약 1800-1995.",
-    type: "website",
-    locale: "ko_KR",
-    siteName: "힐스테이트 도원 센트럴",
-    images: ["/images/hero-cover.webp"],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | 힐스테이트 도원 센트럴",
   },
-  robots: { index: true, follow: true },
+  description: DESCRIPTION,
+  keywords: KEYWORDS,
+  applicationName: SITE_NAME,
+  category: "부동산 분양",
+  alternates: { canonical: "/" },
+  verification: {
+    other: { "naver-site-verification": NAVER_VERIFICATION },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ko_KR",
+    url: "/",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ ...OG_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: OG_TITLE,
+    description: OG_DESCRIPTION,
+    images: [{ url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "힐스테이트 도원",
+    statusBarStyle: "default",
+  },
+  formatDetection: { telephone: true, address: true, email: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#0E1A31",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,6 +86,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
+        />
+        <script
+          type="application/ld+json"
+          // 구조화 데이터: 단지·분양 매물·문의처·웹사이트
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <noscript>
           {/* 자바스크립트 없이도 모든 섹션 내용이 보이도록 */}

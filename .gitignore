@@ -7,3 +7,6 @@ next-env.d.ts
 docs/build.log
 shots/
 .DS_Store
+
+__pycache__/
+*.pyc

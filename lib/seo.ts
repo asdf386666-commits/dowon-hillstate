@@ -1,0 +1,154 @@
+import { CONTACT } from "./site";
+
+/**
+ * 사이트 SEO 기준값
+ * - SITE_URL 은 실제 HTTPS 로 서비스되는 주소를 쓴다.
+ *   (커스텀 도메인 연결이 끝나면 Vercel 환경변수 NEXT_PUBLIC_SITE_URL 로 교체)
+ */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://dowon-hillstate.vercel.app"
+).replace(/\/+$/, "");
+
+export const SITE_NAME = CONTACT.brand;
+
+export const TITLE =
+  "힐스테이트 도원 센트럴 | 대구 중구 도원동 25평형 2억대 잔여세대 즉시입주 · 방문예약 1800-1995";
+
+export const OG_TITLE = "힐스테이트 도원 센트럴 | 대구 중구 도원동 25평형 2억대 즉시입주";
+
+export const DESCRIPTION =
+  "대구 중구 도원동 힐스테이트 도원 센트럴. 1,150세대 랜드마크, 25평형 2억대 즉시 입주 잔여세대 한정 분양, 수창초 도보 5분 초품아, 3호선 달성공원역 초역세권. 모델하우스 방문예약 및 분양상담 1800-1995.";
+
+export const OG_DESCRIPTION =
+  "대구 중구 도원동 1,150세대 프리미엄 랜드마크. 25평형 2억대 잔여세대 한정 분양, 즉시 입주 가능. 초품아 · 초역세권. 방문예약 1800-1995.";
+
+export const KEYWORDS = [
+  "도원 힐스테이트",
+  "힐스테이트 도원 센트럴",
+  "대구 도원 힐스테이트",
+  "도원동 힐스테이트",
+  "힐스테이트 도원",
+  "대구 힐스테이트 도원 센트럴",
+  "달성공원역 아파트",
+  "수창초 아파트",
+  "대구 중구 미분양",
+  "대구 즉시입주 아파트",
+  "도원 힐스테이트 분양가",
+  "도원 힐스테이트 모델하우스",
+  "도원 힐스테이트 방문예약",
+  "현대건설",
+  "대구 중구 아파트 분양",
+  "도원동 아파트",
+  "중구 재개발 아파트",
+  "힐스테이트 분양",
+  "25평형 아파트",
+  "대구 원도심 아파트",
+];
+
+export const OG_IMAGE = {
+  url: "/og-image.png",
+  width: 1200,
+  height: 630,
+  alt: "힐스테이트 도원 센트럴 조감도 – 대구 중구 도원동 1,150세대 프리미엄 랜드마크",
+} as const;
+
+/** 네이버 서치어드바이저 소유확인 */
+export const NAVER_VERIFICATION = "a80898f94e741d3151f309ad289f17b4b5a1fc18";
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const COMPLEX_ID = `${SITE_URL}/#apartment`;
+const LISTING_ID = `${SITE_URL}/#listing`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+/**
+ * 구조화 데이터 (schema.org @graph)
+ * - ApartmentComplex : 단지 정보
+ * - RealEstateListing : 분양 매물 정보
+ * - RealEstateAgent(LocalBusiness) : 분양 문의처
+ * - WebSite : 사이트
+ */
+export const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      inLanguage: "ko-KR",
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "ApartmentComplex",
+      "@id": COMPLEX_ID,
+      name: SITE_NAME,
+      description:
+        "대구광역시 중구 도원동 3-11번지 일원에 들어서는 지하 6층~지상 49층, 5개동, 총 1,150세대(아파트 894세대·오피스텔 256실) 프리미엄 랜드마크.",
+      url: `${SITE_URL}/`,
+      image: [`${SITE_URL}/og-image.png`, `${SITE_URL}/images/hero-cover.webp`],
+      logo: `${SITE_URL}/icon.png`,
+      telephone: CONTACT.phone,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "도원동 3-11번지 일원",
+        addressLocality: "중구",
+        addressRegion: "대구광역시",
+        addressCountry: "KR",
+      },
+      numberOfAccommodations: 1150,
+      amenityFeature: [
+        { "@type": "LocationFeatureSpecification", name: "수창초등학교 도보 5분", value: true },
+        { "@type": "LocationFeatureSpecification", name: "3호선 달성공원역 도보 2분", value: true },
+        { "@type": "LocationFeatureSpecification", name: "단지 내 주차 1,781대", value: true },
+      ],
+      containsPlace: { "@type": "Place", name: "대구광역시 중구 도원동" },
+    },
+    {
+      "@type": "RealEstateListing",
+      "@id": LISTING_ID,
+      name: "힐스테이트 도원 센트럴 25평형 잔여세대 분양",
+      url: `${SITE_URL}/`,
+      description:
+        "힐스테이트 도원 센트럴 25평형(전용 84㎡) 2억대 잔여세대 한정 분양. 즉시 입주 가능, 방문예약 1800-1995.",
+      image: `${SITE_URL}/og-image.png`,
+      inLanguage: "ko-KR",
+      isRelatedTo: { "@id": COMPLEX_ID },
+      about: { "@id": COMPLEX_ID },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "도원동 3-11번지 일원",
+        addressLocality: "중구",
+        addressRegion: "대구광역시",
+        addressCountry: "KR",
+      },
+      offers: {
+        "@type": "Offer",
+        price: 200000000,
+        priceCurrency: "KRW",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/#reserve`,
+        seller: { "@id": ORG_ID },
+      },
+    },
+    {
+      "@type": ["RealEstateAgent", "LocalBusiness"],
+      "@id": ORG_ID,
+      name: "힐스테이트 도원 센트럴 분양 문의",
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/og-image.png`,
+      logo: `${SITE_URL}/icon.png`,
+      telephone: CONTACT.phone,
+      email: CONTACT.email,
+      priceRange: "2억원대",
+      areaServed: { "@type": "AdministrativeArea", name: "대구광역시 중구" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "태평로3가 165-2번지",
+        addressLocality: "중구",
+        addressRegion: "대구광역시",
+        addressCountry: "KR",
+      },
+      parentOrganization: { "@type": "Organization", name: CONTACT.developer },
+    },
+  ],
+} as const;
