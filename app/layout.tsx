@@ -43,6 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="font/woff2"
           crossOrigin="anonymous"
         />
+        <noscript>
+          {/* 자바스크립트 없이도 모든 섹션 내용이 보이도록 */}
+          <style>{`[data-reveal]{opacity:1 !important;transform:none !important}`}</style>
+        </noscript>
       </head>
       <body>{children}</body>
     </html>
