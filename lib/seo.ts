@@ -11,10 +11,9 @@ export const SITE_URL = (
 
 export const SITE_NAME = CONTACT.brand;
 
-export const TITLE =
-  "힐스테이트 도원 센트럴 | 대구 중구 도원동 25평형 2억대 잔여세대 즉시입주 · 방문예약 1800-1995";
+export const TITLE = "힐스테이트 도원 센트럴 (도원 힐스테이트)";
 
-export const OG_TITLE = "힐스테이트 도원 센트럴 | 대구 중구 도원동 25평형 2억대 즉시입주";
+export const OG_TITLE = "힐스테이트 도원 센트럴 (도원 힐스테이트)";
 
 export const DESCRIPTION =
   "대구 중구 도원동 힐스테이트 도원 센트럴. 1,150세대 랜드마크, 25평형 2억대 즉시 입주 잔여세대 한정 분양, 수창초 도보 5분 초품아, 3호선 달성공원역 초역세권. 모델하우스 방문예약 및 분양상담 1800-1995.";
