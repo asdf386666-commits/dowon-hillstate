@@ -587,7 +587,6 @@ export default function Home() {
               <a href={CONTACT.phoneHref} style={{ color: "var(--gold-2)", fontWeight: 700 }}>
                 {CONTACT.phone}
               </a>
-              <strong style={{ marginLeft: 24 }}>이메일</strong> {CONTACT.email}
             </p>
           </div>
 

@@ -152,7 +152,6 @@ export const JSON_LD = {
       image: `${SITE_URL}/og-image.png`,
       logo: `${SITE_URL}/icon.png`,
       telephone: CONTACT.phone,
-      email: CONTACT.email,
       priceRange: "2억원대",
       areaServed: { "@type": "AdministrativeArea", name: "대구광역시 중구" },
       address: {

@@ -127,21 +127,6 @@ export default function ReservationForm() {
     접수경로: "홈페이지 방문예약 폼",
   });
 
-  const mailtoHref = (f: Fields) => {
-    const body = [
-      `성함: ${f.name}`,
-      `연락처: ${f.phone}`,
-      `희망 방문일: ${f.date}`,
-      `희망 시간대: ${f.time}`,
-      `문의사항: ${f.message || "-"}`,
-      "",
-      "힐스테이트 도원 센트럴 홈페이지 방문예약 신청",
-    ].join("\n");
-    return `mailto:${CONTACT.email}?subject=${encodeURIComponent(
-      `[방문예약] 힐스테이트 도원 센트럴 · ${f.name}`,
-    )}&body=${encodeURIComponent(body)}`;
-  };
-
   const summaryText = (f: Fields) =>
     [
       "[방문예약] 힐스테이트 도원 센트럴",
@@ -261,7 +246,7 @@ export default function ReservationForm() {
     setManualReason(
       sent
         ? "자동 접수 확인은 어려웠지만, 작성하신 내용을 접수처 메일로 직접 전송했습니다. 확인이 필요하시면 아래 전화로 한 번 더 연락 주시면 가장 확실합니다."
-        : "자동 접수와 직접 전송이 모두 완료되지 않았습니다. 아래 전화 예약이나 메일 보내기를 이용해 주세요.",
+        : "자동 접수와 직접 전송이 모두 완료되지 않았습니다. 아래 전화로 예약해 주세요.",
     );
     setModal("manual");
 
@@ -421,15 +406,11 @@ export default function ReservationForm() {
           </button>
 
           <p className="form__foot">
-            접수 즉시 <strong>{CONTACT.email}</strong> 로 신청 내용이 전달되며, 급하신 경우{" "}
+            접수 즉시 담당자에게 신청 내용이 전달되며, 급하신 경우{" "}
             <a href={CONTACT.phoneHref} style={{ color: "var(--burgundy)", fontWeight: 700 }}>
               {CONTACT.phone}
             </a>
             로 전화 주시면 바로 안내드립니다.
-            <br />
-            <a href={mailtoHref(fields)} style={{ color: "var(--muted)", textDecoration: "underline", textUnderlineOffset: 3 }}>
-              메일로 직접 보내기
-            </a>
           </p>
         </form>
       </div>
@@ -509,8 +490,8 @@ export default function ReservationForm() {
               {manualTitle}
             </h3>
             <p className="modal__desc">
-              {manualReason} 작성하신 내용은 아래 버튼으로 메일 앱에서 바로 보내실 수 있습니다.
-              전화로도 바로 예약해 드립니다.
+              {manualReason} 작성하신 내용은 아래 버튼으로 복사해 문자로 보내시거나, 전화로 바로
+              예약하실 수 있습니다.
             </p>
 
             <div className="modal__summary">
@@ -529,10 +510,7 @@ export default function ReservationForm() {
             </div>
 
             <div className="modal__actions">
-              <a className="btn" href={mailtoHref(submitted)}>
-                메일로 보내기
-              </a>
-              <button type="button" className="btn btn--outline" onClick={() => copySummary(submitted)}>
+              <button type="button" className="btn" onClick={() => copySummary(submitted)}>
                 {copied ? "복사 완료" : "내용 복사"}
               </button>
             </div>
