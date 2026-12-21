@@ -20,6 +20,8 @@
   --gold: #d4af37;
   --gold-2: #ebd9a6;
   --gold-3: #a8862a;
+  --gold-bright: #ffd43b;
+  --gold-bright-hi: #ffea75;
   --cream: #f7f3ec;
   --cream-2: #efe8dc;
   --paper: #ffffff;
@@ -409,16 +411,27 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--gold-2);
-  font-size: 15px;
+  color: var(--gold-bright);
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(255, 212, 59, 0.28);
+  transition: color 0.25s var(--ease), text-shadow 0.25s var(--ease);
+}
+
+.header__phone:hover,
+.header__phone:focus-visible {
+  color: var(--gold-bright-hi);
+  text-shadow: 0 0 16px rgba(255, 234, 117, 0.45);
 }
 
 .header__phone svg {
-  width: 16px;
-  height: 16px;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  stroke-width: 1.9;
 }
 
 .header__order {
@@ -540,6 +553,15 @@ ol {
 .drawer__foot {
   display: grid;
   gap: 12px;
+}
+
+.drawer__foot .btn--gold {
+  --btn-fg: var(--gold-bright);
+  --btn-bd: rgba(255, 212, 59, 0.55);
+}
+
+.drawer__foot .btn--gold:hover {
+  --btn-fg: var(--gold-bright-hi);
 }
 
 /* ---------- hero ---------- */
@@ -2230,8 +2252,13 @@ body.modal-open .mobilebar {
 }
 
 .mobilebar__btn--call {
-  color: var(--gold-2);
+  color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(255, 212, 59, 0.25);
+}
+
+.mobilebar__btn--call:active {
+  color: var(--gold-bright-hi);
 }
 
 .mobilebar__btn--reserve {
