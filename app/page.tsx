@@ -184,11 +184,115 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ================= RESERVE / VISIT ================= */}
+        <span id="reserve" aria-hidden="true" style={{ display: "block", height: 0 }} />
+        <section className="section section--navy" id="visit">
+          <div className="wrap">
+            <div className="visit-promo" data-reveal>
+              <div className="visit-promo__head">
+                <span className="visit-promo__eyebrow">SPECIAL EVENT · 방문예약 고객 혜택</span>
+              </div>
+
+              <div className="visit-promo__body">
+                <a
+                  className="visit-promo__poster"
+                  href={CONTACT.phoneHref}
+                  aria-label={`방문예약 및 상담 문의 ${CONTACT.phone} 전화 연결`}
+                >
+                  <Image
+                    src="/images/visit-promo.jpg"
+                    alt="도원 힐스테이트 중구 태평로 84㎡ 2억대 마지막 부적격 세대 · 예약 후 방문 시 신세계 상품권 제공 · 상담 문의 1800-1995"
+                    width={1373}
+                    height={2048}
+                    sizes="(max-width: 900px) 88vw, 380px"
+                  />
+                </a>
+
+                <div className="visit-promo__side">
+                  <span className="visit-promo__kicker">HILLSTATE · VISIT BENEFIT</span>
+                  <p className="visit-promo__title">
+                    예약 후 방문만 해도
+                    <br />
+                    <em>신세계 상품권</em> 제공
+                  </p>
+                  <ul className="visit-promo__list">
+                    <li>
+                      <b>84㎡ · 2억대</b>
+                      <span>중구 태평로</span>
+                    </li>
+                    <li>
+                      <b>마지막 부적격 세대</b>
+                      <span>계약 시 특별 선물</span>
+                    </li>
+                    <li>
+                      <b>대단지 첫 입주</b>
+                      <span>태평로 대장단지</span>
+                    </li>
+                  </ul>
+                  <a className="btn btn--gold visit-promo__cta" href={CONTACT.phoneHref}>
+                    <IconPhone />
+                    방문예약 · 상담 문의 {CONTACT.phone}
+                  </a>
+                  <p className="visit-promo__hint">포스터를 클릭하면 바로 전화 연결됩니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="reserve">
+              <div className="reserve__info" data-reveal>
+                <div className="sec-head">
+                  <span className="sec-num">02 — VISIT</span>
+                  <h2 className="sec-title">
+                    방문<em>예약</em>
+                  </h2>
+                  <p className="sec-desc">
+                    도원 힐스테이트 모델하우스 방문예약을 원하시는 날짜와 시간을 남겨주시면 담당자가
+                    확인 후 연락드립니다. 견본주택 방문 전 미리 예약하시면 대기 없이 상담받으실 수
+                    있습니다.
+                  </p>
+                </div>
+
+                <div className="reserve__box">
+                  <span>MODEL HOUSE</span>
+                  <b>{CONTACT.modelHouse}</b>
+                  <small>견본주택 방문 시 안내 문자를 함께 발송해 드립니다.</small>
+                </div>
+
+                <div className="reserve__box">
+                  <span>SITE ADDRESS</span>
+                  <b>{CONTACT.roadAddress}</b>
+                  <small>{CONTACT.parcelShort}</small>
+                </div>
+
+                <div className="reserve__box">
+                  <span>분양문의 / 방문예약</span>
+                  <b>
+                    <a href={CONTACT.phoneHref} style={{ color: "inherit" }}>
+                      {CONTACT.phone}
+                    </a>
+                  </b>
+                  <small>평일·주말 09:00 ~ 18:00 상담 가능</small>
+                </div>
+
+                <ul className="reserve__notes">
+                  <li>예약 시간은 방문 상담 기준이며, 현장 상황에 따라 순서가 조정될 수 있습니다.</li>
+                  <li>개인정보(성함·연락처)는 방문예약 상담 목적으로만 사용됩니다.</li>
+                  <li>잔여세대 및 분양가, 즉시 입주 가능 여부는 상담 시 정확히 안내드립니다.</li>
+                </ul>
+              </div>
+
+              <div data-reveal data-delay="100">
+                <ReservationForm />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ================= LOCATION ================= */}
         <section className="section section--navy" id="location">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-num">02 — LOCATION</span>
+              <span className="sec-num">03 — LOCATION</span>
               <h2 className="sec-title">
                 입지<em>환경</em>
               </h2>
@@ -321,7 +425,7 @@ export default function Home() {
         <section className="section section--cream" id="complex">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-num">03 — SITE PLAN</span>
+              <span className="sec-num">04 — SITE PLAN</span>
               <h2 className="sec-title">
                 단지<em>배치도</em>
               </h2>
@@ -395,7 +499,7 @@ export default function Home() {
         <section className="section section--paper" id="plan">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-num">04 — UNIT PLAN</span>
+              <span className="sec-num">05 — UNIT PLAN</span>
               <h2 className="sec-title">
                 평면<em>정보</em>
               </h2>
@@ -415,7 +519,7 @@ export default function Home() {
         <section className="section section--burgundy" id="premium">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-num">05 — PREMIUM</span>
+              <span className="sec-num">06 — PREMIUM</span>
               <h2 className="sec-title">
                 특화<em>설계</em>
               </h2>
@@ -451,7 +555,7 @@ export default function Home() {
             <div className="price">
               <div data-reveal>
                 <div className="sec-head">
-                  <span className="sec-num">06 — PRICE</span>
+                  <span className="sec-num">07 — PRICE</span>
                   <h2 className="sec-title">
                     분양<em>조건</em>
                   </h2>
@@ -540,7 +644,7 @@ export default function Home() {
         <section className="section section--paper" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
             <div className="sec-head" data-reveal>
-              <span className="sec-num">07 — FAQ</span>
+              <span className="sec-num">08 — FAQ</span>
               <h2 className="sec-title" id="faq-title">
                 자주 <em>묻는 질문</em>
               </h2>
@@ -560,59 +664,6 @@ export default function Home() {
                   <p className="faq__a">{item.a}</p>
                 </details>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= RESERVE ================= */}
-        <section className="section section--navy" id="reserve">
-          <div className="wrap">
-            <div className="reserve">
-              <div className="reserve__info" data-reveal>
-                <div className="sec-head">
-                  <span className="sec-num">08 — VISIT</span>
-                  <h2 className="sec-title">
-                    방문<em>예약</em>
-                  </h2>
-                  <p className="sec-desc">
-                    도원 힐스테이트 모델하우스 방문예약을 원하시는 날짜와 시간을 남겨주시면 담당자가
-                    확인 후 연락드립니다. 견본주택 방문 전 미리 예약하시면 대기 없이 상담받으실 수
-                    있습니다.
-                  </p>
-                </div>
-
-                <div className="reserve__box">
-                  <span>MODEL HOUSE</span>
-                  <b>{CONTACT.modelHouse}</b>
-                  <small>견본주택 방문 시 안내 문자를 함께 발송해 드립니다.</small>
-                </div>
-
-                <div className="reserve__box">
-                  <span>SITE ADDRESS</span>
-                  <b>{CONTACT.roadAddress}</b>
-                  <small>{CONTACT.parcelShort}</small>
-                </div>
-
-                <div className="reserve__box">
-                  <span>분양문의 / 방문예약</span>
-                  <b>
-                    <a href={CONTACT.phoneHref} style={{ color: "inherit" }}>
-                      {CONTACT.phone}
-                    </a>
-                  </b>
-                  <small>평일·주말 09:00 ~ 18:00 상담 가능</small>
-                </div>
-
-                <ul className="reserve__notes">
-                  <li>예약 시간은 방문 상담 기준이며, 현장 상황에 따라 순서가 조정될 수 있습니다.</li>
-                  <li>개인정보(성함·연락처)는 방문예약 상담 목적으로만 사용됩니다.</li>
-                  <li>잔여세대 및 분양가, 즉시 입주 가능 여부는 상담 시 정확히 안내드립니다.</li>
-                </ul>
-              </div>
-
-              <div data-reveal data-delay="100">
-                <ReservationForm />
-              </div>
             </div>
           </div>
         </section>

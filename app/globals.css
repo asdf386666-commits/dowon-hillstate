@@ -1612,6 +1612,267 @@ ol {
   margin-top: 2px;
 }
 
+/* ---------- visit promo showcase ---------- */
+
+.visit-promo {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto clamp(44px, 5.4vw, 78px);
+  padding: clamp(20px, 2.8vw, 40px);
+  border: 1px solid rgba(212, 175, 90, 0.45);
+  border-radius: 16px;
+  background:
+    radial-gradient(75% 95% at 8% 4%, rgba(123, 17, 19, 0.58), transparent 64%),
+    radial-gradient(65% 85% at 96% 96%, rgba(212, 175, 55, 0.14), transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  box-shadow:
+    0 40px 90px -34px rgba(0, 0, 0, 0.8),
+    0 0 100px -40px rgba(123, 17, 19, 0.85);
+  overflow: hidden;
+}
+
+.visit-promo::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(212, 175, 90, 0.16);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.visit-promo__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: clamp(20px, 2.4vw, 32px);
+}
+
+.visit-promo__head::before,
+.visit-promo__head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.visit-promo__head::before {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 90, 0.55));
+}
+
+.visit-promo__head::after {
+  background: linear-gradient(90deg, rgba(212, 175, 90, 0.55), transparent);
+}
+
+.visit-promo__eyebrow {
+  flex: none;
+  padding: 8px 20px;
+  border: 1px solid rgba(212, 175, 90, 0.5);
+  border-radius: 999px;
+  background: rgba(123, 17, 19, 0.42);
+  color: var(--gold-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.visit-promo__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(26px, 3.6vw, 56px);
+  align-items: center;
+}
+
+.visit-promo__poster {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin-inline: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(212, 175, 90, 0.62), rgba(212, 175, 90, 0.14) 38%, rgba(255, 255, 255, 0.1) 72%, rgba(212, 175, 90, 0.4));
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.75),
+    0 0 46px -14px rgba(212, 175, 55, 0.35);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.visit-promo__poster:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 36px 70px -22px rgba(0, 0, 0, 0.8),
+    0 0 60px -12px rgba(212, 175, 55, 0.5);
+}
+
+.visit-promo__poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.visit-promo__side {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  justify-items: start;
+  min-width: 0;
+}
+
+.visit-promo__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+}
+
+.visit-promo__title {
+  font-size: clamp(24px, 2.9vw, 36px);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+  color: #f7f2e8;
+  word-break: keep-all;
+}
+
+.visit-promo__title em {
+  font-style: normal;
+  color: var(--gold-bright);
+  text-shadow: 0 0 22px rgba(255, 212, 59, 0.28);
+}
+
+.visit-promo__list {
+  display: grid;
+  width: 100%;
+  border-top: 1px solid rgba(212, 175, 90, 0.24);
+}
+
+.visit-promo__list li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 4px 13px 16px;
+  border-bottom: 1px solid rgba(212, 175, 90, 0.18);
+}
+
+.visit-promo__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+}
+
+.visit-promo__list b {
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f7f2e8;
+}
+
+.visit-promo__list span {
+  font-size: 13px;
+  color: rgba(242, 239, 233, 0.64);
+  white-space: nowrap;
+}
+
+.visit-promo__cta {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.visit-promo__hint {
+  font-size: 12px;
+  color: rgba(242, 239, 233, 0.5);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 900px) {
+  .visit-promo__body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .visit-promo__poster {
+    max-width: 440px;
+  }
+
+  .visit-promo__side {
+    justify-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .visit-promo {
+    margin-bottom: 48px;
+    padding: 16px 14px 20px;
+    border-radius: 14px;
+  }
+
+  .visit-promo::before {
+    inset: 5px;
+    border-radius: 10px;
+  }
+
+  .visit-promo__head {
+    gap: 0;
+    margin-bottom: 16px;
+  }
+
+  .visit-promo__head::before,
+  .visit-promo__head::after {
+    display: none;
+  }
+
+  .visit-promo__eyebrow {
+    margin-inline: auto;
+    padding: 7px 14px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .visit-promo__poster {
+    max-width: 100%;
+    padding: 6px;
+  }
+
+  .visit-promo__side {
+    gap: 14px;
+  }
+
+  .visit-promo__list li {
+    gap: 10px;
+    padding: 11px 2px 11px 14px;
+  }
+
+  .visit-promo__list b {
+    font-size: 14px;
+  }
+
+  .visit-promo__cta {
+    min-height: 50px;
+    padding: 0 14px;
+    gap: 8px;
+    font-size: 13.5px;
+  }
+
+  .visit-promo__hint {
+    text-align: center;
+  }
+}
+
 /* ---------- reservation ---------- */
 
 .reserve {
