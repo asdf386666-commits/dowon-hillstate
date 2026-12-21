@@ -37,7 +37,7 @@ export default function PlanViewer() {
         </div>
 
         <p style={{ fontSize: 12.5, lineHeight: 1.8, color: "var(--muted)" }}>
-          평면도는 상담북 도면을 그대로 옮긴 것으로, 실제 시공 시 구조·마감이 일부 변경될 수
+          평면도는 분양 자료의 도면을 그대로 옮긴 것으로, 실제 시공 시 구조·마감이 일부 변경될 수
           있습니다. 확장 여부에 따라 면적이 달라질 수 있습니다.
         </p>
       </div>
