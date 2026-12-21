@@ -407,6 +407,18 @@ ol {
   margin-left: 10px;
 }
 
+@keyframes phone-blink {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(255, 212, 59, 0.55);
+  }
+  50% {
+    opacity: 0.25;
+    text-shadow: 0 0 4px rgba(255, 212, 59, 0.15);
+  }
+}
+
 .header__phone {
   display: inline-flex;
   align-items: center;
@@ -420,10 +432,13 @@ ol {
   white-space: nowrap;
   text-shadow: 0 0 14px rgba(255, 212, 59, 0.28);
   transition: color 0.25s var(--ease), text-shadow 0.25s var(--ease);
+  animation: phone-blink 1.2s ease-in-out infinite;
 }
 
 .header__phone:hover,
 .header__phone:focus-visible {
+  animation: none;
+  opacity: 1;
   color: var(--gold-bright-hi);
   text-shadow: 0 0 16px rgba(255, 234, 117, 0.45);
 }
@@ -2256,6 +2271,7 @@ body.modal-open .mobilebar {
   color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 12px rgba(255, 212, 59, 0.25);
+  animation: phone-blink 1.2s ease-in-out infinite;
 }
 
 .mobilebar__btn--call:active {
@@ -2292,6 +2308,11 @@ body.modal-open .mobilebar {
 
   .hero__bg,
   .hero__scroll i {
+    animation: none;
+  }
+
+  .header__phone,
+  .mobilebar__btn--call {
     animation: none;
   }
 
