@@ -6,8 +6,10 @@ import PlanViewer from "@/components/PlanViewer";
 import ReservationForm from "@/components/ReservationForm";
 import {
   CONTACT,
+  FAQ,
   HERO_CHIPS,
   LOCATION_FEATURES,
+  MAP_LINKS,
   PREMIUM,
   SPECS,
 } from "@/lib/site";
@@ -61,7 +63,7 @@ export default function Home() {
             </p>
 
             <h1 className="hero__title">
-              <span>힐스테이트</span>
+              <span>힐스테이트</span>{" "}
               <span>도원 센트럴</span>
             </h1>
 
@@ -213,6 +215,38 @@ export default function Home() {
                   style={{ width: "100%", height: "auto" }}
                 />
               </a>
+            </div>
+
+            <div className="location__address" data-reveal>
+              <div>
+                <span className="location__address-label">SITE ADDRESS · 단지 주소</span>
+                <p className="location__address-text">
+                  {`${CONTACT.roadAddress} `}
+                  <span>{`(${CONTACT.parcelShort})`}</span>
+                </p>
+              </div>
+              <div className="location__maplinks">
+                <a
+                  className="location__maplink"
+                  href={MAP_LINKS.naver}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="힐스테이트 도원 센트럴 네이버 지도에서 보기 (새 창)"
+                >
+                  네이버 지도
+                  <IconArrow />
+                </a>
+                <a
+                  className="location__maplink"
+                  href={MAP_LINKS.kakao}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="힐스테이트 도원 센트럴 카카오맵에서 보기 (새 창)"
+                >
+                  카카오맵
+                  <IconArrow />
+                </a>
+              </div>
             </div>
 
             <div className="location__grid">
@@ -502,13 +536,41 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ================= FAQ ================= */}
+        <section className="section section--paper" id="faq" aria-labelledby="faq-title">
+          <div className="wrap">
+            <div className="sec-head" data-reveal>
+              <span className="sec-num">07 — FAQ</span>
+              <h2 className="sec-title" id="faq-title">
+                자주 <em>묻는 질문</em>
+              </h2>
+              <p className="sec-desc">
+                분양 문의 전에 자주 확인하시는 내용을 정리했습니다. 더 자세한 사항은 1800-1995로
+                문의하세요.
+              </p>
+            </div>
+
+            <div className="faq" data-reveal data-delay="80">
+              {FAQ.map((item, i) => (
+                <details className="faq__item" key={item.q} open={i === 0}>
+                  <summary>
+                    <span className="faq__index">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="faq__q">{item.q}</h3>
+                  </summary>
+                  <p className="faq__a">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ================= RESERVE ================= */}
         <section className="section section--navy" id="reserve">
           <div className="wrap">
             <div className="reserve">
               <div className="reserve__info" data-reveal>
                 <div className="sec-head">
-                  <span className="sec-num">07 — VISIT</span>
+                  <span className="sec-num">08 — VISIT</span>
                   <h2 className="sec-title">
                     방문<em>예약</em>
                   </h2>
@@ -523,6 +585,12 @@ export default function Home() {
                   <span>MODEL HOUSE</span>
                   <b>{CONTACT.modelHouse}</b>
                   <small>견본주택 방문 시 안내 문자를 함께 발송해 드립니다.</small>
+                </div>
+
+                <div className="reserve__box">
+                  <span>SITE ADDRESS</span>
+                  <b>{CONTACT.roadAddress}</b>
+                  <small>{CONTACT.parcelShort}</small>
                 </div>
 
                 <div className="reserve__box">
@@ -577,7 +645,7 @@ export default function Home() {
               <strong style={{ marginLeft: 24 }}>시공</strong> {CONTACT.developer}
             </p>
             <p>
-              <strong>소재지</strong> {CONTACT.site}
+              <strong>소재지</strong> {CONTACT.address}
             </p>
             <p>
               <strong>견본주택</strong> {CONTACT.modelHouse}

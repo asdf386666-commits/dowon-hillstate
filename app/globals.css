@@ -69,6 +69,11 @@ img {
   max-width: 100%;
 }
 
+/* hidden 속성은 어떤 display 규칙보다 우선한다 (탭 패널·타입 표 SSR 숨김용) */
+[hidden] {
+  display: none !important;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -930,6 +935,73 @@ ol {
   width: 100%;
 }
 
+.location__address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 0;
+}
+
+.location__address-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.location__address-text {
+  margin-top: 5px;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.location__address-text span {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.location__maplinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.location__maplink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--gold-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.location__maplink:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.75);
+  color: #fff;
+}
+
+.location__maplink svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
 .zoomable {
   position: relative;
   display: block;
@@ -1193,6 +1265,10 @@ ol {
 .plans__rail {
   display: grid;
   gap: 22px;
+}
+
+.plans__panels {
+  min-width: 0;
 }
 
 .plans__group-title {
@@ -1908,6 +1984,129 @@ body.modal-open .mobilebar {
   place-items: center;
 }
 
+/* ---------- faq ---------- */
+
+.faq {
+  max-width: 900px;
+  margin-top: clamp(30px, 3.6vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 22px 4px;
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s var(--ease);
+}
+
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::after {
+  content: "+";
+  flex: none;
+  margin-left: auto;
+  width: 26px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--burgundy);
+  transition: transform 0.25s var(--ease);
+}
+
+.faq__item[open] summary::after {
+  content: "–";
+}
+
+.faq__item summary:hover .faq__q,
+.faq__item[open] summary .faq__q {
+  color: var(--burgundy);
+}
+
+.faq__index {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.faq__q {
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  color: var(--navy);
+  transition: color 0.25s var(--ease);
+}
+
+.faq__a {
+  padding: 0 46px 24px 4px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+/* ---------- 404 ---------- */
+
+.notfound {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 110px 0 80px;
+  text-align: center;
+  color: #f2efe9;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(212, 175, 55, 0.14), transparent 62%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+}
+
+.notfound__inner {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.notfound__code {
+  font-size: clamp(84px, 18vw, 180px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--gold-2);
+  text-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.notfound__title {
+  font-size: clamp(24px, 3.6vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.notfound__desc {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
 /* ---------- footer ---------- */
 
 .footer {
@@ -2245,6 +2444,35 @@ body.modal-open .mobilebar {
 
   .plans__list {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .location__address {
+    padding: 18px 18px 20px;
+  }
+
+  .location__maplinks {
+    width: 100%;
+  }
+
+  .location__maplink {
+    flex: 1;
+  }
+
+  .faq__item summary {
+    gap: 10px;
+    padding: 18px 2px;
+  }
+
+  .faq__a {
+    padding: 0 8px 20px 2px;
+  }
+
+  .notfound__actions {
+    width: 100%;
+  }
+
+  .notfound__actions .btn {
+    flex: 1;
   }
 
   .form__row {

@@ -1,4 +1,4 @@
-import { CONTACT } from "./site";
+import { CONTACT, FAQ, MAP_LINKS } from "./site";
 
 /**
  * 사이트 SEO 기준값
@@ -15,11 +15,13 @@ export const TITLE = "힐스테이트 도원 센트럴 잔여세대 분양가·�
 
 export const OG_TITLE = "도원 힐스테이트 잔여세대 분양 · 25평형 2억대 즉시 입주";
 
-export const DESCRIPTION =
-  "대구 중구 도원동 힐스테이트 도원 센트럴(도원 힐스테이트). 25평형 2억대 즉시 입주 잔여세대 분양, 수창초 도보 5분 초품아·달성공원역 초역세권. 분양가·모델하우스 방문예약 1800-1995.";
+/** 전화번호의 하이픈을 줄바꿈되지 않는 U+2011 NON-BREAKING HYPHEN으로 표기 */
+const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
 
-export const OG_DESCRIPTION =
-  "대구 중구 도원동 25평형 2억대 즉시 입주. 잔여세대 한정 분양, 초품아·초역세권. 분양가·모델하우스 방문예약 1800-1995.";
+/** 검색결과 스니펫에서 잘리지 않도록 80자대(한글 기준)로 유지 */
+export const DESCRIPTION = `대구 중구 도원동 힐스테이트 도원 센트럴(도원 힐스테이트). 25평형 2억대 즉시 입주 잔여세대. 수창초·달성공원역 역세권. 문의 ${PHONE_NB}.`;
+
+export const OG_DESCRIPTION = `대구 중구 도원동 25평형 2억대 즉시 입주. 잔여세대 한정 분양, 초품아·초역세권. 분양가·모델하우스 방문예약 ${PHONE_NB}.`;
 
 export const KEYWORDS = [
   "도원 힐스테이트",
@@ -69,6 +71,7 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const COMPLEX_ID = `${SITE_URL}/#apartment`;
 const LISTING_ID = `${SITE_URL}/#listing`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
+const FAQ_ID = `${SITE_URL}/#faq`;
 
 /**
  * 구조화 데이터 (schema.org @graph)
@@ -76,6 +79,7 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
  * - RealEstateListing : 분양 매물 정보
  * - RealEstateAgent(LocalBusiness) : 분양 문의처
  * - WebSite : 사이트
+ * - FAQPage : 자주 묻는 질문
  */
 export const JSON_LD = {
   "@context": "https://schema.org",
@@ -103,12 +107,18 @@ export const JSON_LD = {
       telephone: CONTACT.phone,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "도원동 3-11번지 일원",
+        streetAddress: "태평로 50 (도원동 3-11번지 일원)",
         addressLocality: "중구",
         addressRegion: "대구광역시",
         addressCountry: "KR",
       },
-      numberOfAccommodations: 1150,
+      additionalProperty: [
+        {
+          "@type": "PropertyValue",
+          name: "총 세대수",
+          value: "1,150세대 (아파트 894세대 · 오피스텔 256실)",
+        },
+      ],
       amenityFeature: [
         { "@type": "LocationFeatureSpecification", name: "수창초등학교 도보 5분", value: true },
         { "@type": "LocationFeatureSpecification", name: "3호선 달성공원역 도보 2분", value: true },
@@ -130,15 +140,19 @@ export const JSON_LD = {
       about: { "@id": COMPLEX_ID },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "도원동 3-11번지 일원",
+        streetAddress: "태평로 50 (도원동 3-11번지 일원)",
         addressLocality: "중구",
         addressRegion: "대구광역시",
         addressCountry: "KR",
       },
       offers: {
         "@type": "Offer",
-        price: 200000000,
-        priceCurrency: "KRW",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: 200000000,
+          priceCurrency: "KRW",
+        },
+        description: "25평형(84㎡) 2억대, 층·향별 상이",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/#reserve`,
         seller: { "@id": ORG_ID },
@@ -161,7 +175,43 @@ export const JSON_LD = {
         addressRegion: "대구광역시",
         addressCountry: "KR",
       },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 35.87657,
+        longitude: 128.58275,
+      },
+      hasMap: MAP_LINKS.naver,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "09:00",
+          closes: "18:00",
+        },
+      ],
       parentOrganization: { "@type": "Organization", name: CONTACT.developer },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": FAQ_ID,
+      url: `${SITE_URL}/#faq`,
+      inLanguage: "ko-KR",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
     },
   ],
 } as const;

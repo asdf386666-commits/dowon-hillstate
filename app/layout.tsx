@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 import {
   DESCRIPTION,
@@ -77,16 +78,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Pretendard 폰트 preload를 React DOM 리소스 API로 한 번만 출력한다.
+  // (layout의 <link> 태그로 직접 넣으면 하이드레이션용 preload와 중복 출력됨)
+  preload("/fonts/PretendardVariable.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
-    <html lang="ko">
+    <html lang="ko-KR">
       <head>
-        <link
-          rel="preload"
-          href="/fonts/PretendardVariable.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <script
           type="application/ld+json"
           // 구조화 데이터: 단지·분양 매물·문의처·웹사이트
