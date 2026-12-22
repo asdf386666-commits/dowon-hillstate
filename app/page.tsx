@@ -8,6 +8,7 @@ import {
   CONTACT,
   FAQ,
   HERO_CHIPS,
+  LAST_UPDATED,
   LOCATION_FEATURES,
   MAP_LINKS,
   PREMIUM,
@@ -65,6 +66,7 @@ export default function Home() {
             <h1 className="hero__title">
               <span>힐스테이트</span>{" "}
               <span>도원 센트럴</span>
+              <span className="hero__title-sub">대구 도원동 오피스텔</span>
             </h1>
 
             <p className="hero__sub">
@@ -665,6 +667,10 @@ export default function Home() {
                 </details>
               ))}
             </div>
+
+            <p className="faq__updated">
+              최종 안내 기준일: <time dateTime={LAST_UPDATED}>2026년 12월 22일</time>
+            </p>
           </div>
         </section>
       </main>
