@@ -1,4 +1,4 @@
-import { CONTACT, FAQ, MAP_LINKS } from "./site";
+import { CONTACT, FAQ, LAST_UPDATED, MAP_LINKS } from "./site";
 
 /**
  * 사이트 SEO 기준값
@@ -11,7 +11,8 @@ export const SITE_URL = (
 
 export const SITE_NAME = CONTACT.brand;
 
-export const TITLE = "힐스테이트 도원 센트럴 오피스텔 | 잔여세대 분양가·방문예약";
+export const TITLE =
+  "힐스테이트 도원 센트럴 오피스텔 | 대구 도원동 즉시입주·잔여세대 분양가·모델하우스 방문예약";
 
 export const OG_TITLE = TITLE;
 
@@ -19,11 +20,17 @@ export const OG_TITLE = TITLE;
 const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
 
 /** 검색결과 스니펫에서 잘리지 않도록 80자대(한글 기준)로 유지 */
-export const DESCRIPTION = `대구 중구 도원동 힐스테이트 도원 센트럴 오피스텔. 25평형(84㎡) 2억대 즉시 입주 잔여세대, 달성공원역·수창초 인근. 모델하우스 ${PHONE_NB}.`;
+export const DESCRIPTION = `대구 도원동 힐스테이트 도원 센트럴 오피스텔. 25평형(84㎡) 2억대 즉시입주 잔여세대 분양가·모델하우스 ${PHONE_NB} 방문예약. 달성공원역·수창초 인근.`;
 
 export const OG_DESCRIPTION = DESCRIPTION;
 
 export const KEYWORDS = [
+  "힐스테이트 도원 센트럴 오피스텔",
+  "대구 도원동 오피스텔",
+  "대구 도원동 즉시입주",
+  "힐스테이트 도원 센트럴 즉시입주",
+  "도원동 모델하우스",
+  "힐스테이트 도원 센트럴 모델하우스 방문예약",
   "도원 힐스테이트",
   "힐스테이트 도원 센트럴",
   "힐스테이트 도원 센트럴 잔여세대",
@@ -90,13 +97,18 @@ export const JSON_LD = {
       url: `${SITE_URL}/`,
       name: SITE_NAME,
       inLanguage: "ko-KR",
+      dateModified: LAST_UPDATED,
       publisher: { "@id": ORG_ID },
     },
     {
       "@type": "ApartmentComplex",
       "@id": COMPLEX_ID,
       name: SITE_NAME,
-      alternateName: ["도원 힐스테이트", "힐스테이트 도원 센트럴 잔여세대 분양"],
+      alternateName: [
+        "힐스테이트 도원 센트럴 오피스텔",
+        "도원 힐스테이트",
+        "힐스테이트 도원 센트럴 잔여세대 분양",
+      ],
       keywords:
         "도원 힐스테이트, 힐스테이트 도원 센트럴, 대구 중구 도원동 25평형 잔여세대, 즉시 입주, 모델하우스 방문예약",
       description:
@@ -136,6 +148,8 @@ export const JSON_LD = {
         "힐스테이트 도원 센트럴 25평형(전용 84㎡) 2억대 잔여세대 한정 분양. 즉시 입주 가능, 분양가·모델하우스 방문예약 1800-1995.",
       image: `${SITE_URL}/og-image.png`,
       inLanguage: "ko-KR",
+      dateModified: LAST_UPDATED,
+      lastReviewed: LAST_UPDATED,
       isRelatedTo: { "@id": COMPLEX_ID },
       about: { "@id": COMPLEX_ID },
       address: {
@@ -204,6 +218,8 @@ export const JSON_LD = {
       "@id": FAQ_ID,
       url: `${SITE_URL}/#faq`,
       inLanguage: "ko-KR",
+      dateModified: LAST_UPDATED,
+      lastReviewed: LAST_UPDATED,
       mainEntity: FAQ.map((item) => ({
         "@type": "Question",
         name: item.q,
