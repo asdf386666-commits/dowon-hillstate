@@ -12,7 +12,7 @@ export const SITE_URL = (
 export const SITE_NAME = CONTACT.brand;
 
 export const TITLE =
-  "힐스테이트 도원 센트럴 오피스텔 | 대구 도원동 즉시입주·잔여세대 분양가·모델하우스 방문예약";
+  "힐스테이트 도원 센트럴 오피스텔 잔여세대 | 25% 할인분양·실물집 관람";
 
 export const OG_TITLE = TITLE;
 
@@ -20,7 +20,7 @@ export const OG_TITLE = TITLE;
 const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
 
 /** 검색결과 스니펫에서 잘리지 않도록 80자대(한글 기준)로 유지 */
-export const DESCRIPTION = `대구 도원동 힐스테이트 도원 센트럴 오피스텔. 25평형(84㎡) 2억대 즉시입주 잔여세대 분양가·모델하우스 ${PHONE_NB} 방문예약. 달성공원역·수창초 인근.`;
+export const DESCRIPTION = `☎${PHONE_NB} | 대구 도원동 힐스테이트 도원 센트럴 오피스텔 부적격 25% 할인 | 실물집 관람·주소 문자전송`;
 
 export const OG_DESCRIPTION = DESCRIPTION;
 
