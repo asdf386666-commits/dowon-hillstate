@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import "./globals.css";
 import {
   DESCRIPTION,
+  GOOGLE_VERIFICATION,
   JSON_LD,
   KEYWORDS,
   NAVER_VERIFICATION,
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
   category: "부동산 분양",
   alternates: { canonical: "/" },
   verification: {
+    google: GOOGLE_VERIFICATION,
     other: { "naver-site-verification": NAVER_VERIFICATION },
   },
   icons: {

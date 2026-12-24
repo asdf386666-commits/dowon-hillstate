@@ -74,6 +74,9 @@ export const OG_IMAGE = {
 /** 네이버 서치어드바이저 소유확인 */
 export const NAVER_VERIFICATION = "a80898f94e741d3151f309ad289f17b4b5a1fc18";
 
+/** 구글 서치콘솔 소유확인 */
+export const GOOGLE_VERIFICATION = "Iy0k1hTYE6leHOJbp84QpdEWZkIlnFI7Uo5sTPBFSYY";
+
 const ORG_ID = `${SITE_URL}/#organization`;
 const COMPLEX_ID = `${SITE_URL}/#apartment`;
 const LISTING_ID = `${SITE_URL}/#listing`;
