@@ -12,7 +12,7 @@ export const SITE_URL = (
 export const SITE_NAME = CONTACT.brand;
 
 export const TITLE =
-  "힐스테이트 도원 센트럴 오피스텔 | 25% 할인·실물집";
+  "힐스테이트 도원 센트럴 오피스텔 | 25% 할인·잔여세대·분양가";
 
 export const OG_TITLE = TITLE;
 
@@ -20,7 +20,7 @@ export const OG_TITLE = TITLE;
 const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
 
 /** 검색결과 스니펫에서 잘리지 않도록 80자대(한글 기준)로 유지 */
-export const DESCRIPTION = `대구 도원동 힐스테이트 도원 센트럴 오피스텔 부적격 25% 할인 | 실물집 관람·주소 문자전송 ☎${PHONE_NB}`;
+export const DESCRIPTION = `대구 태평로 힐스테이트 도원 센트럴 오피스텔 잔여세대·부적격 25% 할인 | 실물집 관람·주소 문자전송 ☎${PHONE_NB}`;
 
 export const OG_DESCRIPTION = DESCRIPTION;
 
