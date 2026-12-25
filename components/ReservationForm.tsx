@@ -261,8 +261,8 @@ export default function ReservationForm() {
       <div className="form-card" id="reserve-form">
         <h3 className="form-card__title">방문예약 신청</h3>
         <p className="form-card__desc">
-          희망하시는 날짜와 시간을 남겨주시면 담당자가 확인 후 연락드립니다. 견본주택 위치도
-          함께 안내드립니다.
+          희망하시는 날짜와 시간을 남겨주시면 담당자가 확인 후 연락드립니다. 모델하우스 주소는
+          전화 예약 시 문자로 안내드립니다.
         </p>
 
         <form className="form" onSubmit={onSubmit} noValidate>
@@ -429,8 +429,8 @@ export default function ReservationForm() {
               방문예약 신청이 완료되었습니다
             </h3>
             <p className="modal__desc">
-              {submitted.name}님, 남겨주신 연락처로 담당자가 확인 후 연락드립니다. 아래 견본주택
-              위치와 대표번호도 함께 확인해 주세요.
+              {submitted.name}님, 남겨주신 연락처로 담당자가 확인 후 연락드립니다. 모델하우스
+              주소는 전화 예약 시 문자로 안내드립니다.
             </p>
 
             <div className="modal__summary">
@@ -452,7 +452,7 @@ export default function ReservationForm() {
               <span style={{ fontSize: 11, letterSpacing: "0.24em", color: "var(--muted)", fontWeight: 700 }}>
                 MODEL HOUSE
               </span>
-              <b>견본주택 · {CONTACT.modelHouse}</b>
+              <b>{CONTACT.modelHouseNote}</b>
               <span>
                 대표 분양문의{" "}
                 <a href={CONTACT.phoneHref}>

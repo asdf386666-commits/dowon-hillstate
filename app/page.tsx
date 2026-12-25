@@ -4,6 +4,9 @@ import ScrollReveal from "@/components/ScrollReveal";
 import TypeTabs from "@/components/TypeTabs";
 import PlanViewer from "@/components/PlanViewer";
 import ReservationForm from "@/components/ReservationForm";
+import VisitPromo from "@/components/VisitPromo";
+import SiteFooter from "@/components/SiteFooter";
+import MobileBar from "@/components/MobileBar";
 import {
   CONTACT,
   FAQ,
@@ -190,55 +193,7 @@ export default function Home() {
         <span id="reserve" aria-hidden="true" style={{ display: "block", height: 0 }} />
         <section className="section section--navy" id="visit">
           <div className="wrap">
-            <div className="visit-promo" data-reveal>
-              <div className="visit-promo__head">
-                <span className="visit-promo__eyebrow">SPECIAL EVENT · 방문예약 고객 혜택</span>
-              </div>
-
-              <div className="visit-promo__body">
-                <a
-                  className="visit-promo__poster"
-                  href={CONTACT.phoneHref}
-                  aria-label={`방문예약 및 상담 문의 ${CONTACT.phone} 전화 연결`}
-                >
-                  <Image
-                    src="/images/visit-promo.jpg"
-                    alt="도원 힐스테이트 중구 태평로 84㎡ 2억대 마지막 부적격 세대 · 예약 후 방문 시 신세계 상품권 제공 · 상담 문의 1800-1995"
-                    width={1373}
-                    height={2048}
-                    sizes="(max-width: 900px) 88vw, 380px"
-                  />
-                </a>
-
-                <div className="visit-promo__side">
-                  <span className="visit-promo__kicker">HILLSTATE · VISIT BENEFIT</span>
-                  <p className="visit-promo__title">
-                    예약 후 방문만 해도
-                    <br />
-                    <em>신세계 상품권</em> 제공
-                  </p>
-                  <ul className="visit-promo__list">
-                    <li>
-                      <b>84㎡ · 2억대</b>
-                      <span>중구 태평로</span>
-                    </li>
-                    <li>
-                      <b>마지막 부적격 세대</b>
-                      <span>계약 시 특별 선물</span>
-                    </li>
-                    <li>
-                      <b>대단지 첫 입주</b>
-                      <span>태평로 대장단지</span>
-                    </li>
-                  </ul>
-                  <a className="btn btn--gold visit-promo__cta" href={CONTACT.phoneHref}>
-                    <IconPhone />
-                    방문예약 · 상담 문의 {CONTACT.phone}
-                  </a>
-                  <p className="visit-promo__hint">포스터를 클릭하면 바로 전화 연결됩니다.</p>
-                </div>
-              </div>
-            </div>
+            <VisitPromo />
 
             <div className="reserve">
               <div className="reserve__info" data-reveal>
@@ -256,8 +211,8 @@ export default function Home() {
 
                 <div className="reserve__box">
                   <span>MODEL HOUSE</span>
-                  <b>{CONTACT.modelHouse}</b>
-                  <small>견본주택 방문 시 안내 문자를 함께 발송해 드립니다.</small>
+                  <b>{CONTACT.modelHouseNote}</b>
+                  <small>전화·방문예약 접수 후 담당자가 문자로 위치를 안내드립니다.</small>
                 </div>
 
                 <div className="reserve__box">
@@ -669,74 +624,17 @@ export default function Home() {
             </div>
 
             <p className="faq__updated">
-              최종 안내 기준일: <time dateTime={LAST_UPDATED}>2026년 12월 22일</time>
+              최종 안내 기준일: <time dateTime={LAST_UPDATED}>2026년 12월 25일</time>
             </p>
           </div>
         </section>
       </main>
 
       {/* ================= FOOTER ================= */}
-      <footer className="footer">
-        <div className="wrap">
-          <div className="footer__top">
-            <div className="footer__brand">
-              <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="" width={1626} height={1014} /></span>
-              <div>
-                <span className="footer__en">HILLSTATE</span>
-                <span className="footer__name">힐스테이트 도원 센트럴</span>
-              </div>
-            </div>
-
-            <a className="footer__phone" href={CONTACT.phoneHref}>
-              <IconPhone />
-              <span>
-                {CONTACT.phone}
-                <small>분양문의 / 방문예약</small>
-              </span>
-            </a>
-          </div>
-
-          <div className="footer__meta">
-            <p>
-              <strong>사업명</strong> 힐스테이트 도원 센트럴
-              <strong style={{ marginLeft: 24 }}>시공</strong> {CONTACT.developer}
-            </p>
-            <p>
-              <strong>소재지</strong> {CONTACT.address}
-            </p>
-            <p>
-              <strong>견본주택</strong> {CONTACT.modelHouse}
-            </p>
-            <p>
-              <strong>분양문의</strong>{" "}
-              <a href={CONTACT.phoneHref} style={{ color: "var(--gold-2)", fontWeight: 700 }}>
-                {CONTACT.phone}
-              </a>
-            </p>
-          </div>
-
-          <p className="footer__notice">
-            본 홈페이지의 이미지와 일러스트는 소비자의 이해를 돕기 위한 것으로 실제 시공과 다를 수
-            있습니다. 평면도·면적·세대수 등 제반 사항은 인·허가 과정에서 변경될 수 있으며, 분양가와
-            잔여세대 현황은 시점에 따라 달라질 수 있습니다. 계약 전 반드시 견본주택에서 확인하시기
-            바랍니다. 본 페이지는 분양 홍보 및 방문예약 안내를 목적으로 제작되었습니다.
-          </p>
-
-          <p className="footer__copy">© {new Date().getFullYear()} HILLSTATE · ALL RIGHTS RESERVED.</p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* ================= MOBILE BAR ================= */}
-      <div className="mobilebar" role="navigation" aria-label="빠른 상담">
-        <a className="mobilebar__btn mobilebar__btn--call" href={CONTACT.phoneHref}>
-          <IconPhone />
-          {CONTACT.phone} 전화상담
-        </a>
-        <a className="mobilebar__btn mobilebar__btn--reserve" href="#reserve">
-          <IconCalendar />
-          방문예약 신청
-        </a>
-      </div>
+      <MobileBar />
     </>
   );
 }

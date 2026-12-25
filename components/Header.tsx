@@ -1,10 +1,17 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTACT, NAV } from "@/lib/site";
+import { CONTACT, NAV, SITE_PAGES } from "@/lib/site";
 import { IconPhone } from "./icons";
 
 export default function Header() {
+  const pathname = usePathname();
+  const path = pathname ?? "/";
+  const isHome = path === "/";
+  const reserveHref = isHome ? "#reserve" : "/visit";
+
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
@@ -16,7 +23,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // 메인 페이지에서만 섹션 스크롤스파이를 동작시킨다.
   useEffect(() => {
+    if (!isHome) {
+      setActive("");
+      return;
+    }
     const ids = [...NAV.map((n) => n.id), "reserve"];
     const targets = ids
       .map((id) => document.getElementById(id))
@@ -34,12 +46,15 @@ export default function Header() {
 
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    // 드로어가 열려 있는 동안 하단 고정 상담 바가 드로어 버튼을 가리지 않도록 숨긴다.
+    document.body.classList.toggle("drawer-open", open);
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove("drawer-open");
     };
   }, [open]);
 
@@ -55,7 +70,7 @@ export default function Header() {
     <>
       <header className={`header${solid ? " header--solid" : ""}`}>
         <div className="header__inner">
-          <a className="brand" href="#top" aria-label="힐스테이트 도원 센트럴 홈">
+          <a className="brand" href={isHome ? "#top" : "/"} aria-label="힐스테이트 도원 센트럴 홈">
             <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="" width={1626} height={1014} /></span>
             <span className="brand__text">
               <span className="brand__en">HILLSTATE</span>
@@ -63,27 +78,29 @@ export default function Header() {
             </span>
           </a>
 
-          <nav className="nav" aria-label="주요 섹션">
-            {NAV.map((n) => (
-              <a
-                key={n.id}
-                className="nav__link"
-                href={`#${n.id}`}
-                data-active={active === n.id}
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
+          {isHome && (
+            <nav className="nav" aria-label="주요 섹션">
+              {NAV.map((n) => (
+                <a
+                  key={n.id}
+                  className="nav__link"
+                  href={`#${n.id}`}
+                  data-active={active === n.id}
+                >
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
-          <div className="header__cta">
+          <div className={`header__cta${isHome ? "" : " header__cta--end"}`}>
             <a className="header__phone" href={CONTACT.phoneHref} aria-label={`전화 상담 ${CONTACT.phone}`}>
               <IconPhone />
               {CONTACT.phone}
             </a>
-            <a className="header__order" href="#reserve">
+            <Link className="header__order" href={reserveHref}>
               방문예약
-            </a>
+            </Link>
             <button
               type="button"
               className="header__burger"
@@ -95,6 +112,24 @@ export default function Header() {
               <span />
             </button>
           </div>
+        </div>
+
+        {/* 서브 페이지 바로가기 (데스크톱·모바일 공통 상단 메뉴) */}
+        <div className="subnav">
+          <nav className="subnav__inner" aria-label="페이지 바로가기">
+            {SITE_PAGES.map((p, i) => (
+              <Link
+                key={p.path}
+                href={p.path}
+                className="subnav__link"
+                data-active={path === p.path}
+                aria-current={path === p.path ? "page" : undefined}
+              >
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                {p.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </header>
 
@@ -117,18 +152,41 @@ export default function Header() {
           </button>
         </div>
 
-        <nav className="drawer__nav" aria-label="모바일 메뉴">
-          {[...NAV, { id: "reserve", label: "방문예약" }].map((n, i) => (
-            <a
-              key={n.id}
-              className="drawer__link"
-              href={`#${n.id}`}
-              onClick={() => setOpen(false)}
-            >
-              {n.label}
-              <small>{String(i + 1).padStart(2, "0")}</small>
-            </a>
-          ))}
+        <nav className={`drawer__nav${isHome ? " drawer__nav--home" : ""}`} aria-label="모바일 메뉴">
+          {!isHome && (
+            <Link className="drawer__link" href="/" onClick={() => setOpen(false)}>
+              홈
+              <small>HOME</small>
+            </Link>
+          )}
+          {isHome &&
+            [...NAV, { id: "reserve", label: "방문예약" }].map((n, i) => (
+              <a
+                key={n.id}
+                className="drawer__link"
+                href={`#${n.id}`}
+                onClick={() => setOpen(false)}
+              >
+                {n.label}
+                <small>{String(i + 1).padStart(2, "0")}</small>
+              </a>
+            ))}
+
+          <div className="drawer__pages" aria-label="페이지 바로가기">
+            {SITE_PAGES.map((p, i) => (
+              <Link
+                key={p.path}
+                className="drawer__page"
+                href={p.path}
+                data-active={path === p.path}
+                aria-current={path === p.path ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {p.label}
+                <small>{String(i + 1).padStart(2, "0")}</small>
+              </Link>
+            ))}
+          </div>
         </nav>
 
         <div className="drawer__foot">
@@ -136,9 +194,9 @@ export default function Header() {
             <IconPhone />
             {CONTACT.phone} 전화상담
           </a>
-          <a className="btn" href="#reserve" onClick={() => setOpen(false)}>
+          <Link className="btn" href={reserveHref} onClick={() => setOpen(false)}>
             방문예약 신청하기
-          </a>
+          </Link>
         </div>
       </div>
     </>

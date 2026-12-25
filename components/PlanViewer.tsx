@@ -8,7 +8,7 @@ import { IconArrow } from "./icons";
 // 아파트 타입은 분양 대상 물건이 없어 평면정보에서 제외하고, 오피스텔 6개 타입만 보여준다.
 const PLANS_OT = PLANS.filter((p) => p.group === "ot");
 
-export default function PlanViewer() {
+export default function PlanViewer({ reserveHref = "#reserve" }: { reserveHref?: string }) {
   const [id, setId] = useState(PLANS_OT[0].id);
   const uid = useId();
 
@@ -107,7 +107,7 @@ export default function PlanViewer() {
 
                 <a
                   className="btn btn--outline btn--sm"
-                  href="#reserve"
+                  href={reserveHref}
                   style={{ marginTop: 22, width: "100%" }}
                 >
                   {`${plan.name} 타입 방문 상담 신청`}

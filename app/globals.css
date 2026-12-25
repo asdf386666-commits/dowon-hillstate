@@ -3025,3 +3025,368 @@ body.modal-open .mobilebar {
     letter-spacing: 0.16em;
   }
 }
+
+/* ==========================================================================
+   서브 페이지 (상단 바로가기 · 페이지 히어로 · 하단 CTA)
+   ========================================================================== */
+
+/* 헤더 총 높이 = 기존 헤더 행 + 서브 네비 38px */
+:root {
+  --header-h: 154px;
+}
+
+.header__inner {
+  height: 116px;
+}
+
+.header__cta--end {
+  margin-left: auto;
+}
+
+.drawer__top {
+  height: 84px;
+}
+
+.drawer__nav {
+  overflow-y: auto;
+  padding-block: 10px;
+}
+
+body.drawer-open .mobilebar {
+  display: none;
+}
+
+.drawer__nav--home {
+  align-content: start;
+}
+
+.drawer__nav--home .drawer__link {
+  padding: 12px 4px;
+  font-size: 19px;
+}
+
+.drawer__nav--home .drawer__pages {
+  margin-top: 16px;
+}
+
+@media (max-height: 760px) {
+  .drawer__nav--home .drawer__link {
+    padding: 9px 4px;
+    font-size: 17px;
+  }
+}
+
+.subnav {
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  background: linear-gradient(to bottom, rgba(7, 15, 28, 0.38), rgba(7, 15, 28, 0.1));
+}
+
+.header--solid .subnav {
+  background: transparent;
+  border-top-color: rgba(212, 175, 55, 0.18);
+}
+
+.subnav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1420px, 100% - 64px);
+  height: 38px;
+  margin-inline: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.76);
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.subnav__link small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.subnav__link:hover {
+  color: #fff;
+}
+
+.subnav__link[data-active="true"] {
+  color: var(--gold-2);
+  border-bottom-color: var(--gold);
+}
+
+/* 모바일 드로어 페이지 바로가기 */
+.drawer__pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.drawer__page {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.drawer__page small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+.drawer__page[data-active="true"] {
+  border-color: rgba(212, 175, 55, 0.65);
+  color: var(--gold-2);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+/* 서브 페이지 히어로 */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+  min-height: clamp(430px, 58svh, 640px);
+  padding-top: var(--header-h);
+  background: var(--navy-2);
+  color: #fff;
+}
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 42%;
+}
+
+.page-hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(7, 15, 28, 0.92) 0%, rgba(7, 15, 28, 0.66) 44%, rgba(7, 15, 28, 0.26) 100%),
+    linear-gradient(to top, rgba(7, 15, 28, 0.95) 0%, rgba(7, 15, 28, 0.2) 55%, rgba(7, 15, 28, 0.38) 100%);
+  pointer-events: none;
+}
+
+.page-hero__inner {
+  position: relative;
+  padding-block: clamp(34px, 4.5vw, 64px) clamp(40px, 5.5vw, 76px);
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.crumbs a {
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs a:hover {
+  color: var(--gold-2);
+}
+
+.crumbs span[aria-current="page"] {
+  color: var(--gold-2);
+  font-weight: 700;
+}
+
+.page-hero__title {
+  font-size: clamp(34px, 5.2vw, 64px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  text-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.page-hero__title em {
+  font-style: normal;
+  color: var(--gold-2);
+}
+
+.page-hero__desc {
+  max-width: 56ch;
+  font-size: clamp(14.5px, 1.4vw, 17.5px);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* 페이지 내부 바로가기 버튼 */
+.page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* 하단 방문예약·전화상담 CTA */
+.ctaband {
+  padding-block: clamp(40px, 5vw, 68px);
+  color: #fff;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  background:
+    radial-gradient(70% 90% at 88% 10%, rgba(212, 175, 55, 0.18), transparent 60%),
+    linear-gradient(120deg, var(--burgundy-3) 0%, var(--burgundy-2) 48%, var(--navy-2) 100%);
+}
+
+.ctaband__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 32px;
+}
+
+.ctaband__copy {
+  display: grid;
+  gap: 10px;
+}
+
+.ctaband__title {
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.ctaband__title em {
+  font-style: normal;
+  color: var(--gold-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ctaband__desc {
+  max-width: 60ch;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ctaband__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ctaband__actions .btn {
+  min-height: 52px;
+}
+
+.ctaband .btn:not(.btn--gold) {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-bd: rgba(255, 255, 255, 0.4);
+}
+
+.ctaband .btn:not(.btn--gold):hover {
+  --btn-bg: #fff;
+  --btn-fg: var(--navy);
+  --btn-bd: #fff;
+}
+
+/* 푸터 사이트 메뉴 */
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 22px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.footer__nav a {
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s var(--ease);
+}
+
+.footer__nav a:hover {
+  color: var(--gold-2);
+}
+
+@media (max-width: 1024px) {
+  .subnav__inner {
+    width: calc(100% - 40px);
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --header-h: 100px;
+  }
+
+  .header__inner {
+    height: 62px;
+  }
+
+  .drawer__top {
+    height: 62px;
+  }
+
+  .subnav__inner {
+    width: 100%;
+    padding-inline: 8px;
+    justify-content: space-between;
+  }
+
+  .subnav__link {
+    padding: 0 8px;
+    font-size: 12.5px;
+    gap: 0;
+  }
+
+  .subnav__link small {
+    display: none;
+  }
+
+  .page-hero {
+    min-height: 56svh;
+  }
+
+  .ctaband__actions {
+    width: 100%;
+  }
+
+  .ctaband__actions .btn {
+    flex: 1;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+}

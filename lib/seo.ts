@@ -1,4 +1,5 @@
-import { CONTACT, FAQ, LAST_UPDATED, MAP_LINKS } from "./site";
+import type { Metadata } from "next";
+import { CONTACT, FAQ, LAST_UPDATED, MAP_LINKS, SITE_PAGES } from "./site";
 
 /**
  * 사이트 SEO 기준값
@@ -17,7 +18,7 @@ export const TITLE =
 export const OG_TITLE = TITLE;
 
 /** 전화번호의 하이픈을 줄바꿈되지 않는 U+2011 NON-BREAKING HYPHEN으로 표기 */
-const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
+export const PHONE_NB = CONTACT.phone.replace("-", "\u2011");
 
 /** 검색결과 스니펫에서 잘리지 않도록 80자대(한글 기준)로 유지 */
 export const DESCRIPTION = `대구 태평로 힐스테이트 도원 센트럴 오피스텔 잔여세대·부적격 25% 할인 | 실물집 관람·주소 문자전송 ☎${PHONE_NB}`;
@@ -82,13 +83,15 @@ const COMPLEX_ID = `${SITE_URL}/#apartment`;
 const LISTING_ID = `${SITE_URL}/#listing`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const FAQ_ID = `${SITE_URL}/#faq`;
+const NAV_ID = `${SITE_URL}/#navigation`;
 
 /**
  * 구조화 데이터 (schema.org @graph)
+ * - WebSite : 사이트
+ * - SiteNavigationElement : 서브 페이지 5개 (네이버·구글 사이트링크)
  * - ApartmentComplex : 단지 정보
  * - RealEstateListing : 분양 매물 정보
- * - RealEstateAgent(LocalBusiness) : 분양 문의처
- * - WebSite : 사이트
+ * - RealEstateAgent(LocalBusiness) : 분양 문의처 (모델하우스 상세 주소는 넣지 않음)
  * - FAQPage : 자주 묻는 질문
  */
 export const JSON_LD = {
@@ -102,6 +105,12 @@ export const JSON_LD = {
       inLanguage: "ko-KR",
       dateModified: LAST_UPDATED,
       publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": NAV_ID,
+      name: SITE_PAGES.map((p) => p.label),
+      url: SITE_PAGES.map((p) => `${SITE_URL}${p.path}`),
     },
     {
       "@type": "ApartmentComplex",
@@ -185,13 +194,6 @@ export const JSON_LD = {
       telephone: CONTACT.phone,
       priceRange: "2억원대",
       areaServed: { "@type": "AdministrativeArea", name: "대구광역시 중구" },
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "태평로3가 165-2번지",
-        addressLocality: "중구",
-        addressRegion: "대구광역시",
-        addressCountry: "KR",
-      },
       geo: {
         "@type": "GeoCoordinates",
         latitude: 35.87657,
@@ -234,3 +236,50 @@ export const JSON_LD = {
     },
   ],
 } as const;
+
+/** 서브 페이지 메타데이터 (고유 title · description · canonical · OG/Twitter) */
+export function pageMetadata({
+  path,
+  title,
+  description,
+}: {
+  path: string;
+  title: string;
+  description: string;
+}): Metadata {
+  const ogTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      url: path,
+      title: ogTitle,
+      description,
+      images: [{ ...OG_IMAGE }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description,
+      images: [
+        { url: OG_IMAGE.url, width: OG_IMAGE.width, height: OG_IMAGE.height, alt: OG_IMAGE.alt },
+      ],
+    },
+  };
+}
+
+/** BreadcrumbList 구조화 데이터 (홈 › 현재 페이지) */
+export function breadcrumbJsonLd(label: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: label, item: `${SITE_URL}${path}` },
+    ],
+  };
+}
