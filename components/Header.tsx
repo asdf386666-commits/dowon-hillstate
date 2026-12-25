@@ -78,7 +78,7 @@ export default function Header() {
             </span>
           </a>
 
-          {isHome && (
+          {isHome ? (
             <nav className="nav" aria-label="주요 섹션">
               {NAV.map((n) => (
                 <a
@@ -91,14 +91,34 @@ export default function Header() {
                 </a>
               ))}
             </nav>
+          ) : (
+            /* 서브 페이지: 1줄 헤더 메뉴가 실제 페이지 URL을 가리킨다 (방문예약은 우측 CTA 버튼) */
+            <nav className="nav" aria-label="페이지 바로가기">
+              {SITE_PAGES.filter((p) => p.path !== "/visit").map((p) => (
+                <Link
+                  key={p.path}
+                  href={p.path}
+                  className="nav__link"
+                  data-active={path === p.path}
+                  aria-current={path === p.path ? "page" : undefined}
+                >
+                  {p.label}
+                </Link>
+              ))}
+            </nav>
           )}
 
-          <div className={`header__cta${isHome ? "" : " header__cta--end"}`}>
+          <div className="header__cta">
             <a className="header__phone" href={CONTACT.phoneHref} aria-label={`전화 상담 ${CONTACT.phone}`}>
               <IconPhone />
               {CONTACT.phone}
             </a>
-            <Link className="header__order" href={reserveHref}>
+            <Link
+              className="header__order"
+              href={reserveHref}
+              data-active={path === "/visit"}
+              aria-current={path === "/visit" ? "page" : undefined}
+            >
               방문예약
             </Link>
             <button
@@ -112,24 +132,6 @@ export default function Header() {
               <span />
             </button>
           </div>
-        </div>
-
-        {/* 서브 페이지 바로가기 (데스크톱·모바일 공통 상단 메뉴) */}
-        <div className="subnav">
-          <nav className="subnav__inner" aria-label="페이지 바로가기">
-            {SITE_PAGES.map((p, i) => (
-              <Link
-                key={p.path}
-                href={p.path}
-                className="subnav__link"
-                data-active={path === p.path}
-                aria-current={path === p.path ? "page" : undefined}
-              >
-                <small>{String(i + 1).padStart(2, "0")}</small>
-                {p.label}
-              </Link>
-            ))}
-          </nav>
         </div>
       </header>
 
