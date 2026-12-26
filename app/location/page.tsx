@@ -38,7 +38,7 @@ export default function LocationPage() {
           }
           desc="3호선 달성공원역 도보 2분, 수창초 도보 5분. 동성로와 반월당, 신천대로가 한 손에 잡히는 대구 원도심의 중심 입지입니다."
           image="/images/aerial-wide.webp"
-          imageAlt="힐스테이트 도원 센트럴 광역 조감도"
+          imageAlt="힐스테이트 도원 센트럴 오피스텔 광역 조감도 – 대구 중구 도원동"
         />
 
         {/* ================= 입지 지도 · 주소 ================= */}
@@ -66,7 +66,7 @@ export default function LocationPage() {
               >
                 <Image
                   src="/images/location-map.webp"
-                  alt="힐스테이트 도원 센트럴 입지 환경 지도"
+                  alt="힐스테이트 도원 센트럴 오피스텔 입지 환경 지도 – 3호선 달성공원역 도보 2분, 수창초 도보 5분"
                   width={1600}
                   height={1039}
                   sizes="(max-width: 1240px) 92vw, 1240px"
@@ -140,7 +140,7 @@ export default function LocationPage() {
         <section className="band" aria-label="단지 광역 조감">
           <Image
             src="/images/aerial-wide.webp"
-            alt="힐스테이트 도원 센트럴 광역 조감도"
+            alt="힐스테이트 도원 센트럴 오피스텔 광역 조감도 – 대구 중구 도원동"
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}

@@ -52,7 +52,7 @@ export default function BenefitPage() {
           }
           desc="부적격 세대 25% 할인 분양. 25평형(84㎡) 2억대 잔여세대를 즉시 입주 가능한 실물집으로 만나보세요."
           image="/images/overview-render.webp"
-          imageAlt="힐스테이트 도원 센트럴 투시도"
+          imageAlt="힐스테이트 도원 센트럴 오피스텔 투시도 – 대구 중구 도원동 1,150세대 단지"
         />
 
         {/* ================= 할인혜택 · 분양조건 ================= */}

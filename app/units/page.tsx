@@ -7,6 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import MobileBar from "@/components/MobileBar";
 import JsonLd from "@/components/JsonLd";
 import TypeTabs from "@/components/TypeTabs";
+import OtSummary from "@/components/OtSummary";
 import PlanViewer from "@/components/PlanViewer";
 import { PHONE_NB, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -37,7 +38,7 @@ export default function UnitsPage() {
           }
           desc="25평형(84㎡) 오피스텔 6개 타입의 실제 평면도와 타입별 세대수·면적을 확인하세요. 방 3개 · 욕실 2개 · 드레스룸 구성입니다."
           image="/images/hero-cover.webp"
-          imageAlt="힐스테이트 도원 센트럴 조감도"
+          imageAlt="힐스테이트 도원 센트럴 오피스텔 조감도 – 대구 중구 도원동 1,150세대"
         />
 
         {/* ================= 타입별 세대수·면적 ================= */}
@@ -56,6 +57,10 @@ export default function UnitsPage() {
 
             <div style={{ marginTop: "clamp(26px, 3vw, 40px)" }} data-reveal>
               <TypeTabs />
+            </div>
+
+            <div style={{ marginTop: "clamp(40px, 4.5vw, 64px)" }} data-reveal data-delay="80">
+              <OtSummary />
             </div>
           </div>
         </section>

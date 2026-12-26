@@ -142,6 +142,26 @@ export const JSON_LD = {
           name: "총 세대수",
           value: "1,150세대 (아파트 894세대 · 오피스텔 256실)",
         },
+        {
+          "@type": "PropertyValue",
+          name: "건축규모",
+          value: "지하 6층 ~ 지상 49층, 5개동",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "오피스텔",
+          value: "256실 (84A 172실 · 84B 84실, 84A1~84A3·84B1~84B3 6개 타입)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "주차대수",
+          value: "총 1,781대 (아파트 1,239대 · 오피스텔 342대 · 상업 192대)",
+        },
+        {
+          "@type": "PropertyValue",
+          name: "분양가",
+          value: "25평형(84㎡) 2억대 · 부적격 세대 25% 할인 분양, 층·향별 상이",
+        },
       ],
       amenityFeature: [
         { "@type": "LocationFeatureSpecification", name: "수창초등학교 도보 5분", value: true },
@@ -153,11 +173,11 @@ export const JSON_LD = {
     {
       "@type": "RealEstateListing",
       "@id": LISTING_ID,
-      name: "힐스테이트 도원 센트럴 25평형 잔여세대 분양",
-      alternateName: "도원 힐스테이트 25평형 잔여세대",
+      name: "힐스테이트 도원 센트럴 오피스텔 25평형 잔여세대 분양",
+      alternateName: "도원 힐스테이트 25평형 오피스텔 잔여세대",
       url: `${SITE_URL}/`,
       description:
-        "힐스테이트 도원 센트럴 25평형(전용 84㎡) 2억대 잔여세대 한정 분양. 즉시 입주 가능, 분양가·모델하우스 방문예약 1800-1995.",
+        "힐스테이트 도원 센트럴 오피스텔 25평형(전용 84㎡) 2억대 잔여세대 한정 분양. 부적격 세대 25% 할인, 즉시 입주 가능, 실물집 관람·분양가·방문예약 1800-1995.",
       image: `${SITE_URL}/og-image.png`,
       inLanguage: "ko-KR",
       dateModified: LAST_UPDATED,
@@ -178,7 +198,7 @@ export const JSON_LD = {
           minPrice: 200000000,
           priceCurrency: "KRW",
         },
-        description: "25평형(84㎡) 2억대, 층·향별 상이",
+        description: "부적격 세대 25% 할인 분양 – 25평형(84㎡) 2억대, 층·향별 상이",
         availability: "https://schema.org/InStock",
         url: `${SITE_URL}/#reserve`,
         seller: { "@id": ORG_ID },
@@ -225,6 +245,9 @@ export const JSON_LD = {
       inLanguage: "ko-KR",
       dateModified: LAST_UPDATED,
       lastReviewed: LAST_UPDATED,
+      about: { "@id": COMPLEX_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
       mainEntity: FAQ.map((item) => ({
         "@type": "Question",
         name: item.q,

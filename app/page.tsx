@@ -2,6 +2,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
 import TypeTabs from "@/components/TypeTabs";
+import OtSummary from "@/components/OtSummary";
 import PlanViewer from "@/components/PlanViewer";
 import ReservationForm from "@/components/ReservationForm";
 import VisitPromo from "@/components/VisitPromo";
@@ -51,7 +52,7 @@ export default function Home() {
           <Image
             className="hero__bg"
             src="/images/hero-cover.webp"
-            alt="힐스테이트 도원 센트럴 조감도"
+            alt="힐스테이트 도원 센트럴 오피스텔 조감도 – 대구 중구 도원동 1,150세대"
             fill
             priority
             sizes="100vw"
@@ -160,7 +161,7 @@ export default function Home() {
               <div className="overview__media" data-reveal>
                 <Image
                   src="/images/overview-render.webp"
-                  alt="힐스테이트 도원 센트럴 투시도"
+                  alt="힐스테이트 도원 센트럴 오피스텔 투시도 – 대구 중구 도원동 1,150세대 단지"
                   width={1100}
                   height={672}
                   sizes="(max-width: 1100px) 92vw, 620px"
@@ -185,6 +186,10 @@ export default function Home() {
 
             <div style={{ marginTop: "clamp(44px, 5vw, 76px)" }} data-reveal>
               <TypeTabs />
+            </div>
+
+            <div style={{ marginTop: "clamp(44px, 5vw, 76px)" }} data-reveal data-delay="80">
+              <OtSummary />
             </div>
           </div>
         </section>
@@ -269,7 +274,7 @@ export default function Home() {
               >
                 <Image
                   src="/images/location-map.webp"
-                  alt="힐스테이트 도원 센트럴 입지 환경 지도"
+                  alt="힐스테이트 도원 센트럴 오피스텔 입지 환경 지도 – 3호선 달성공원역 도보 2분, 수창초 도보 5분"
                   width={1600}
                   height={1039}
                   sizes="(max-width: 1240px) 92vw, 1240px"
@@ -343,7 +348,7 @@ export default function Home() {
         <section className="band" aria-label="단지 광역 조감">
           <Image
             src="/images/aerial-wide.webp"
-            alt="힐스테이트 도원 센트럴 광역 조감도"
+            alt="힐스테이트 도원 센트럴 오피스텔 광역 조감도 – 대구 중구 도원동"
             fill
             sizes="100vw"
             style={{ objectFit: "cover" }}
@@ -403,7 +408,7 @@ export default function Home() {
                 >
                   <Image
                     src="/images/site-plan.webp"
-                    alt="힐스테이트 도원 센트럴 단지배치도"
+                    alt="힐스테이트 도원 센트럴 오피스텔 단지배치도 – 101동~105동 5개동, 지하 6층~지상 49층"
                     width={1600}
                     height={919}
                     sizes="(max-width: 1100px) 92vw, 700px"
@@ -624,7 +629,7 @@ export default function Home() {
             </div>
 
             <p className="faq__updated">
-              최종 안내 기준일: <time dateTime={LAST_UPDATED}>2026년 12월 25일</time>
+              최종 안내 기준일: <time dateTime={LAST_UPDATED}>2026년 12월 26일</time>
             </p>
           </div>
         </section>

@@ -18,7 +18,7 @@ export default function VisitPromo() {
         >
           <Image
             src="/images/visit-promo.jpg"
-            alt="도원 힐스테이트 중구 태평로 84㎡ 2억대 마지막 부적격 세대 · 예약 후 방문 시 신세계 상품권 제공 · 상담 문의 1800-1995"
+            alt="힐스테이트 도원 센트럴 오피스텔 84㎡ 2억대 마지막 부적격 세대 – 예약 후 방문 시 신세계 상품권 제공 · 상담 문의 1800-1995"
             width={1373}
             height={2048}
             sizes="(max-width: 900px) 88vw, 380px"

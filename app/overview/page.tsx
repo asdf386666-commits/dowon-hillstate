@@ -48,7 +48,7 @@ export default function OverviewPage() {
           }
           desc="대구 중구 도원동 일원, 지하 6층 ~ 지상 49층 5개동 1,150세대. 아파트 894세대와 오피스텔 256실이 함께하는 원도심 대단지입니다."
           image="/images/overview-render.webp"
-          imageAlt="힐스테이트 도원 센트럴 투시도"
+          imageAlt="힐스테이트 도원 센트럴 오피스텔 투시도 – 대구 중구 도원동 1,150세대 단지"
         />
 
         {/* ================= 단지 기본 정보 ================= */}
@@ -69,7 +69,7 @@ export default function OverviewPage() {
               <div className="overview__media" data-reveal>
                 <Image
                   src="/images/overview-render.webp"
-                  alt="힐스테이트 도원 센트럴 투시도"
+                  alt="힐스테이트 도원 센트럴 오피스텔 투시도 – 대구 중구 도원동 1,150세대 단지"
                   width={1100}
                   height={672}
                   sizes="(max-width: 1100px) 92vw, 620px"

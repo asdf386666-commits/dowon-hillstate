@@ -29,7 +29,7 @@ const VISIT_GUIDE = [
   { strong: "잔여세대·분양가·즉시입주", rest: " · 상담 시 정확히 안내드립니다" },
 ];
 
-const VISIT_FAQ = FAQ.filter((item) => /방문예약|어디에|즉시입주/.test(item.q));
+const VISIT_FAQ = FAQ.filter((item) => /방문예약|어디에|즉시입주|실물집/.test(item.q));
 
 export default function VisitPage() {
   return (
@@ -49,7 +49,7 @@ export default function VisitPage() {
           }
           desc="방문을 원하시는 날짜와 시간을 남겨주시면 담당자가 확인 후 연락드립니다. 모델하우스 주소는 전화 예약 시 문자로 안내드립니다."
           image="/images/hero-cover.webp"
-          imageAlt="힐스테이트 도원 센트럴 조감도"
+          imageAlt="힐스테이트 도원 센트럴 오피스텔 조감도 – 대구 중구 도원동 1,150세대"
         />
 
         {/* ================= 방문예약 신청 ================= */}

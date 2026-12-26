@@ -9,7 +9,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer__top">
           <div className="footer__brand">
-            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="" width={1626} height={1014} /></span>
+            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="힐스테이트 도원 센트럴 로고" width={1626} height={1014} /></span>
             <div>
               <span className="footer__en">HILLSTATE</span>
               <span className="footer__name">힐스테이트 도원 센트럴</span>

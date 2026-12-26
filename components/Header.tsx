@@ -71,7 +71,7 @@ export default function Header() {
       <header className={`header${solid ? " header--solid" : ""}`}>
         <div className="header__inner">
           <a className="brand" href={isHome ? "#top" : "/"} aria-label="힐스테이트 도원 센트럴 홈">
-            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="" width={1626} height={1014} /></span>
+            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="힐스테이트 도원 센트럴 로고" width={1626} height={1014} /></span>
             <span className="brand__text">
               <span className="brand__en">HILLSTATE</span>
               <span className="brand__ko">힐스테이트 도원 센트럴</span>
@@ -138,7 +138,7 @@ export default function Header() {
       <div className="drawer" id="mobile-drawer" data-open={open} aria-hidden={!open}>
         <div className="drawer__top">
           <span className="brand">
-            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="" width={1626} height={1014} /></span>
+            <span className="brand__mark"><img src="/images/hillstate-h-burgundy.png" alt="힐스테이트 도원 센트럴 로고" width={1626} height={1014} /></span>
             <span className="brand__text">
               <span className="brand__en">HILLSTATE</span>
               <span className="brand__ko">힐스테이트 도원 센트럴</span>

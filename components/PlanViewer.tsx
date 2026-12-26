@@ -59,7 +59,7 @@ export default function PlanViewer({ reserveHref = "#reserve" }: { reserveHref?:
               <div className="plan-card__media">
                 <Image
                   src={plan.image}
-                  alt={`${plan.name} 타입 평면도`}
+                  alt={`힐스테이트 도원 센트럴 오피스텔 ${plan.name} 타입 평면도 – ${plan.pyeong}, ${plan.rooms}·${plan.baths}, 전용 ${plan.exclusive}`}
                   width={860}
                   height={720}
                   sizes="(max-width: 900px) 90vw, 520px"
